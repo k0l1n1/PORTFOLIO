@@ -7,15 +7,35 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
-  cacheComponents: true,
-  partialPrefetching: true,
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
+  ...(isGithubPages
+    ? {
+        output: "export",
+        basePath: "/PORTFOLIO",
+        images: {
+          unoptimized: true,
+        },
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+        images: {
+          formats: ["image/avif", "image/webp"],
+        },
+        async headers() {
+          return [
+            {
+              source: "/:path*",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }),
   turbopack: {
     // Keep Turbopack rooted in this project, not in a parent folder with its own lockfile.
     root: process.cwd(),
@@ -25,14 +45,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: securityHeaders,
-      },
-    ];
   },
 };
 
