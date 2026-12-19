@@ -22,7 +22,7 @@ export const siteConfig = {
   githubProfileUrl: "https://github.com/k0l1n1",
   roles: ["DEVELOPER", "AI ENTHUSIAST", "CREATIVE TECHNOLOGIST"],
   heroDescription:
-    "Developer and AI enthusiast building useful, innovative products with clean code and a strong eye for design.",
+    "Developer and AI enthusiast from Palai, Kerala, building useful, innovative products with clean code and a strong eye for design.",
   footerTagline: "DEVELOPER / AI ENTHUSIAST / CREATIVE TECHNOLOGIST",
   formspreeEndpoint: `https://formspree.io/f/${formspreeFormId}`,
   form: {
@@ -60,6 +60,11 @@ export const socialLinks: readonly SocialLink[] = [
     platform: "instagram",
     label: "Instagram",
     href: "https://www.instagram.com/_k01in_/",
+  },
+  {
+    platform: "x",
+    label: "X",
+    href: "https://x.com/KolinBiju",
   },
 ];
 

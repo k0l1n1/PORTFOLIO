@@ -9,7 +9,7 @@ export interface NavItem {
   readonly label: string;
 }
 
-export type SocialPlatform = "github" | "linkedin" | "instagram";
+export type SocialPlatform = "github" | "linkedin" | "instagram" | "x";
 
 export interface SocialLink {
   readonly platform: SocialPlatform;
@@ -35,7 +35,8 @@ export interface AboutContent {
   readonly figureCaption: readonly [string, string];
 }
 
-export type ProjectVisualKind = "hexguard" | "gain" | "peakcut" | "mobility";
+export type ProjectVisualKind =
+  "hexguard" | "gain" | "peakcut" | "mobility" | "clipmax" | "millet" | "brightloop";
 
 export interface ProjectTitle {
   readonly lead: string;
@@ -72,12 +73,14 @@ export interface CaseStudy {
   readonly blocks: readonly CaseStudyBlock[];
   readonly tags: readonly string[];
   readonly githubUrl: string;
+  readonly liveUrl: string | null;
   readonly showContactCta: boolean;
 }
 
 export interface EarlierProject {
   readonly name: string;
   readonly meta: string;
+  readonly href?: string;
 }
 
 export interface SkillGroup {

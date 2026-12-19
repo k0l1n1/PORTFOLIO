@@ -13,11 +13,15 @@ export const aboutContent: AboutContent = {
     suffix: ", HONEST AND A LITTLE AHEAD OF THEIR TIME.",
   },
   paragraphs: [
-    "I am Kolin Biju Kulangara — a developer, AI enthusiast and creative technologist. I study engineering and spend most of my time turning ideas into working products: tools that solve real problems and feel good to use.",
-    "My schooling gave me a strong focus on academic excellence and personal growth. I took part in many activities that built my confidence, discipline and teamwork. Problem-solving became my favourite subject, and that deep interest in technical work led me to engineering.",
-    "Today I work across software development, artificial intelligence and product design. I care about clarity: clean code, simple interfaces and decisions that serve the person on the other side of the screen. I prototype fast, test early and refine until the result is genuinely useful and a little innovative.",
+    "I am Kolin Biju Kulangara — a developer, AI enthusiast and creative technologist from Palai, Kerala, India. I study engineering at St. Joseph's College of Engineering and Technology, Palai, and spend most of my time turning ideas into working products: tools that solve real problems and feel good to use.",
+    "In June 2026 I worked as a Python intern at STEM Robotics Internationals in Kochi. My schooling at Labour India Gurukulam Public School gave me a strong focus on academic excellence and personal growth. I took part in many activities that built my confidence, discipline and teamwork, and problem-solving became my favourite subject.",
+    "Today I build across AI, full-stack web platforms and desktop software — from a Java Swing fitness tracker to a food delivery platform and a live-stream clipper. I care about clarity: clean code, simple interfaces and decisions that serve the person on the other side of the screen. I prototype fast, test early and refine until the result is genuinely useful and a little innovative.",
   ],
   facts: [
+    {
+      term: "BASED IN",
+      detail: "Palai, Kerala, India.",
+    },
     {
       term: "FOCUS",
       detail: "Software development, artificial intelligence and creative technology.",
@@ -40,7 +44,7 @@ export const projectsHeading: HeadingParts = {
 };
 
 export const projectsIntro =
-  "Four projects across AI, desktop software and platform design. Each one started with a real problem worth solving.";
+  "Seven projects across AI, full-stack web platforms and desktop software. Each one started with a real problem worth solving.";
 
 export const skillsHeading: HeadingParts = {
   prefix: "TOOLS &",
@@ -52,23 +56,27 @@ export const skillsIntro = "Only what I actually use. No progress bars, no inven
 export const skillGroups: readonly SkillGroup[] = [
   {
     category: "PROGRAMMING LANGUAGES",
-    items: ["Python", "JavaScript", "Java"],
+    items: ["Python", "JavaScript", "TypeScript", "Java"],
   },
   {
     category: "FRONTEND DEVELOPMENT",
-    items: ["HTML", "CSS", "JavaScript"],
+    items: ["HTML", "CSS", "Tailwind CSS", "React", "Next.js"],
+  },
+  {
+    category: "BACKEND & DATA",
+    items: ["Node.js", "Express", "Supabase", "PostgreSQL", "REST APIs"],
   },
   {
     category: "AI & MACHINE LEARNING",
-    items: ["Deepfake Detection", "Video Analysis", "Python"],
+    items: ["Deepfake Detection", "Video Analysis", "Whisper Transcription", "OpenAI API"],
   },
   {
     category: "DESKTOP DEVELOPMENT",
-    items: ["Java Swing"],
+    items: ["Java Swing", "FlatLaf", "JFreeChart"],
   },
   {
     category: "DEVELOPMENT TOOLS",
-    items: ["Git", "GitHub", "Formspree"],
+    items: ["Git", "GitHub", "FFmpeg", "Formspree"],
   },
   {
     category: "HUMAN SKILLS",
@@ -82,14 +90,20 @@ export const experienceHeading: HeadingParts = {
 };
 
 export const experienceIntro =
-  "The path so far — from school to engineering, and from first programs to AI products.";
+  "The path so far — from school to engineering, a Python internship in Kochi, and AI products.";
 
 export const timeline: readonly TimelineEntry[] = [
   {
     year: "2025 — 2029",
     title: "B.Tech Engineering",
-    description: "ST Joseph College of Engineering and Technology",
+    description: "St. Joseph's College of Engineering and Technology, Palai",
     tag: "DEGREE",
+  },
+  {
+    year: "JUN 2026",
+    title: "Python Intern",
+    description: "STEM Robotics Internationals — Kochi, Kerala, India.",
+    tag: "INTERNSHIP",
   },
   {
     year: "2026",
@@ -99,16 +113,16 @@ export const timeline: readonly TimelineEntry[] = [
     tag: "HACKATHON",
   },
   {
-    year: "2025",
+    year: "2011 — 2025",
     title: "Higher Secondary",
-    description: "Labour India Public School",
+    description: "Labour India Gurukulam Public School — Computer Science.",
     tag: "SCHOOL",
   },
   {
     year: "BUILDING",
     title: "Projects & Practice",
     description:
-      "HexGuard / VerifEye, Peakcut, Personal Gain Tracking System, Integrated Mobility System — plus smaller builds like this portfolio and a basic calculator.",
+      "HexGuard / VerifEye, Personal Gain Tracking System, Peakcut, Clip-Max, Millet Cafe, Brightloop and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
     tag: "SELF-DIRECTED",
   },
 ];

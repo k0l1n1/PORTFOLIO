@@ -8,7 +8,7 @@ Cinematic, monochrome single-page portfolio built with Next.js (App Router), Rea
 - **UI:** React 19 function components and hooks, TypeScript strict mode
 - **Styling:** Tailwind CSS v4 theme tokens plus component styles in `src/styles/globals.css`
 - **Animation:** Framer Motion (`LazyMotion` with the `domAnimation` feature set, honours `prefers-reduced-motion`)
-- **Icons:** Lucide React for UI icons; small typed SVG components for GitHub, LinkedIn and Instagram
+- **Icons:** Lucide React for UI icons; small typed SVG components for GitHub, LinkedIn, Instagram and X
 - **Images and fonts:** `next/image` (AVIF/WebP, responsive sizes) and `next/font` (self-hosted Space Grotesk and Inter)
 - **Contact form:** Formspree (public form ID from an environment variable)
 - **Tooling:** ESLint (flat config, `eslint-config-next`), Prettier with the Tailwind plugin, strict TypeScript
@@ -60,7 +60,7 @@ src/
   components/
     animations/             MotionProvider, Reveal
     layout/                 Header, side nav, mobile menu, cursor, scroll progress, footer
-    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, four SVG visuals
+    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, seven SVG visuals
     sections/               Hero, About, Projects, Skills, Experience, Achievements, Contact, ContactForm
     ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links
   config/
@@ -78,5 +78,6 @@ src/
 
 - The page is prerendered as static HTML. There is no backend or database because the portfolio does not need one.
 - Project visuals are hand-drawn inline SVGs. Replace them with real screenshots when available.
-- GitHub buttons link to the GitHub profile because no per-project repository URLs were provided.
+- Project buttons link to the public GitHub repositories and live demos where they exist. HexGuard / VerifEye, Peakcut and Integrated Mobility System have no public repository yet, so their GitHub buttons open the GitHub profile.
+- Bio, education, internship, projects and social links come from the public GitHub, LinkedIn, Instagram and X profiles.
 - `IMG_0985.JPG` in the repository root is the original colour photo. `public/portrait.jpg` is the grayscale About photo; `public/portrait-hero.png` is the dark edge-lit side-profile cut-out shown in front of the hero ring light.

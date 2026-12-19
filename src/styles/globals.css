@@ -1060,6 +1060,14 @@
       padding-left 0.4s var(--ease-cinema),
       color 0.3s ease;
   }
+  .more-work li > a {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    color: inherit;
+  }
   .more-work li span:last-child {
     font-family: var(--font-body);
     font-size: 10px;

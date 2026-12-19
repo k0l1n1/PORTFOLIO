@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
 import type { SocialPlatform } from "@/types/portfolio";
 
 interface BrandIconProps extends Omit<SVGProps<SVGSVGElement>, "children"> {
@@ -15,5 +15,7 @@ export function BrandIcon({ platform, ...props }: BrandIconProps) {
       return <LinkedInIcon {...props} />;
     case "instagram":
       return <InstagramIcon {...props} />;
+    case "x":
+      return <XIcon {...props} />;
   }
 }

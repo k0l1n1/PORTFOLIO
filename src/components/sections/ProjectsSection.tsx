@@ -47,8 +47,17 @@ export function ProjectsSection() {
           <ul>
             {earlierProjects.map((item) => (
               <li key={item.name}>
-                <span>{item.name}</span>
-                <span>{item.meta}</span>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <span>{item.name}</span>
+                    <span>{item.meta}</span>
+                  </a>
+                ) : (
+                  <>
+                    <span>{item.name}</span>
+                    <span>{item.meta}</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
