@@ -33,6 +33,7 @@ jobs:
       - name: Build static export
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/PORTFOLIO"
           NEXT_PUBLIC_SITE_URL: "https://k0l1n1.github.io/PORTFOLIO"
         run: npm run build
 

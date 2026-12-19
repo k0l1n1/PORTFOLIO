@@ -1,6 +1,12 @@
 import type { NavItem, NavSectionId, SocialLink } from "@/types/portfolio";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
+
+export function assetPath(path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${basePath}${normalized}`;
+}
 
 /**
  * Public Formspree form ID. It is sent to the browser with every form request,

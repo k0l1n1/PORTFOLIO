@@ -3,7 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { MotionProvider } from "@/components/animations/MotionProvider";
-import { siteConfig } from "@/config/site";
+import { assetPath, siteConfig } from "@/config/site";
 import "@/styles/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -20,7 +20,7 @@ const inter = Inter({
 
 const metadataBase = siteConfig.url ?? undefined;
 const ogImage = {
-  url: "/portrait.jpg",
+  url: assetPath("/portrait.jpg"),
   width: 1000,
   height: 1333,
   alt: "Portrait of Kolin Biju Kulangara",

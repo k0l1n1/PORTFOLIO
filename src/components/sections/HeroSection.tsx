@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
 
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { siteConfig } from "@/config/site";
+import { assetPath, siteConfig } from "@/config/site";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function HeroSection() {
@@ -107,7 +107,7 @@ export function HeroSection() {
         >
           <figure className="portrait" id="portrait">
             <Image
-              src="/portrait-hero.png"
+              src={assetPath("/portrait-hero.png")}
               alt="Dark side-profile silhouette of Kolin Biju Kulangara"
               width={880}
               height={1184}

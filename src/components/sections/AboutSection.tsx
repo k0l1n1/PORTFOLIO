@@ -8,6 +8,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { aboutContent } from "@/config/content";
+import { assetPath } from "@/config/site";
 import { CINEMATIC_EASE } from "@/utils/animation";
 
 export function AboutSection() {
@@ -55,7 +56,7 @@ export function AboutSection() {
                     transition={{ duration: 1.5, ease: CINEMATIC_EASE }}
                   >
                     <Image
-                      src="/portrait.jpg"
+                      src={assetPath("/portrait.jpg")}
                       alt="Kolin Biju Kulangara outdoors"
                       width={1000}
                       height={1333}
