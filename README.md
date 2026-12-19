@@ -60,7 +60,7 @@ src/
   components/
     animations/             MotionProvider, Reveal
     layout/                 Header, side nav, mobile menu, cursor, scroll progress, footer
-    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, seven SVG visuals
+    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, five SVG visuals
     sections/               Hero, About, Projects, Skills, Experience, Achievements, Contact, ContactForm
     ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links
   config/
@@ -78,6 +78,6 @@ src/
 
 - The page is prerendered as static HTML. There is no backend or database because the portfolio does not need one.
 - Project visuals are hand-drawn inline SVGs. Replace them with real screenshots when available.
-- Project buttons link to the public GitHub repositories and live demos where they exist. HexGuard / VerifEye, Peakcut and Integrated Mobility System have no public repository yet, so their GitHub buttons open the GitHub profile.
+- Project buttons link to the public GitHub repositories where they exist. HexGuard / VerifEye, Peakcut and Integrated Mobility System have no public repository yet, so their GitHub buttons open the GitHub profile.
 - Bio, education, internship, projects and social links come from the public GitHub, LinkedIn, Instagram and X profiles.
 - `IMG_0985.JPG` in the repository root is the original colour photo. `public/portrait.jpg` is the grayscale About photo; `public/portrait-hero.png` is the dark edge-lit side-profile cut-out shown in front of the hero ring light.

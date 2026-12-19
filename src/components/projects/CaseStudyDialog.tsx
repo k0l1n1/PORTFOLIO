@@ -98,11 +98,6 @@ export function CaseStudyDialog({ caseStudy, onClose }: CaseStudyDialogProps) {
               <ActionLink variant="ghost" href={caseStudy.githubUrl} external>
                 SEE GITHUB <ArrowUpRight aria-hidden="true" />
               </ActionLink>
-              {caseStudy.liveUrl ? (
-                <ActionLink variant="ghost" href={caseStudy.liveUrl} external>
-                  LIVE DEMO <ArrowUpRight aria-hidden="true" />
-                </ActionLink>
-              ) : null}
               {caseStudy.showContactCta ? (
                 <ActionLink variant="solid" href="#contact" onClick={requestClose}>
                   START A CONVERSATION

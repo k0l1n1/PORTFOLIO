@@ -74,34 +74,6 @@ export const projects: readonly Project[] = [
     liveUrl: null,
     flip: false,
   },
-  {
-    id: "project-millet",
-    num: "06",
-    kind: "FOOD DELIVERY PLATFORM",
-    title: { lead: "MILLET CAFE" },
-    description:
-      "An organic food delivery platform for ordering millet bowls, ragi wraps and healthy meals — with live order tracking, kitchen, courier and admin dashboards.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Razorpay"],
-    visual: { kind: "millet", tag: "ORGANIC FOOD DELIVERY PLATFORM" },
-    caseStudyId: "case-millet",
-    githubUrl: "https://github.com/k0l1n1/Delivery_Application",
-    liveUrl: "https://delivery-application-omega.vercel.app",
-    flip: true,
-  },
-  {
-    id: "project-brightloop",
-    num: "07",
-    kind: "SAAS PLATFORM",
-    title: { lead: "BRIGHTLOOP", tail: "ODOO" },
-    description:
-      "A subscription management SaaS for Brightloop Software — three-tier role access, automated recurring billing, PDF invoices and an OpenAI help copilot.",
-    tags: ["React", "Node.js", "Supabase", "OpenAI"],
-    visual: { kind: "brightloop", tag: "SUBSCRIPTION MANAGEMENT SAAS" },
-    caseStudyId: "case-brightloop",
-    githubUrl: "https://github.com/k0l1n1/Odoo",
-    liveUrl: null,
-    flip: false,
-  },
 ];
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -140,7 +112,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["AI", "Deepfake Detection", "Media Authenticity", "Python"],
     githubUrl: githubProfileUrl,
-    liveUrl: null,
     showContactCta: true,
   },
   {
@@ -178,7 +149,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["Java", "Java Swing", "Supabase", "FlatLaf", "JFreeChart", "Desktop"],
     githubUrl: "https://github.com/k0l1n1/PersonalGainTrackingSystem",
-    liveUrl: null,
     showContactCta: false,
   },
   {
@@ -216,7 +186,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["AI", "Video Analysis", "Highlight Clipping", "Python"],
     githubUrl: githubProfileUrl,
-    liveUrl: null,
     showContactCta: false,
   },
   {
@@ -254,7 +223,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["Mobility", "Transport", "Payment Integration", "Platform Design"],
     githubUrl: githubProfileUrl,
-    liveUrl: null,
     showContactCta: false,
   },
   {
@@ -292,83 +260,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["Python", "Whisper", "FFmpeg", "Live Streams"],
     githubUrl: "https://github.com/k0l1n1/Clip-Max",
-    liveUrl: null,
-    showContactCta: false,
-  },
-  {
-    id: "case-millet",
-    num: "06",
-    kind: "FOOD DELIVERY PLATFORM — CASE STUDY",
-    title: "MILLET CAFE",
-    lead: "Organic and wholesome food delivery platform for millet bowls, ragi wraps, bajra burgers and cold-pressed brews.",
-    blocks: [
-      {
-        kind: "text",
-        title: "THE PROBLEM",
-        body: "Campus food ordering has to work for four groups at once: customers, kitchen staff, delivery couriers and platform admins. Separate tools make orders slow and hard to track.",
-      },
-      {
-        kind: "text",
-        title: "THE SOLUTION",
-        body: "Millet Cafe is a full-stack web app with four portals: menu and ordering, kitchen manager, delivery courier and platform admin. Orders move from kitchen ticket to doorstep or desk delivery with live tracking.",
-      },
-      {
-        kind: "text",
-        title: "TECH STACK",
-        body: "Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS on the front. Razorpay handles UPI and card payments, Supabase PostgreSQL stores the data with a local fallback, and a vector route map shows courier telemetry.",
-      },
-      {
-        kind: "list",
-        title: "FEATURES",
-        items: [
-          "Menu with categories, veg-only filter and search",
-          "Cart, Razorpay checkout and real-time order tracking",
-          "Kitchen, courier and admin dashboards",
-          "Promo coupons, audit log and payout records",
-        ],
-      },
-    ],
-    tags: ["Next.js", "TypeScript", "Supabase", "Razorpay", "Tailwind CSS"],
-    githubUrl: "https://github.com/k0l1n1/Delivery_Application",
-    liveUrl: "https://delivery-application-omega.vercel.app",
-    showContactCta: false,
-  },
-  {
-    id: "case-brightloop",
-    num: "07",
-    kind: "SAAS PLATFORM — CASE STUDY",
-    title: "BRIGHTLOOP / ODOO",
-    lead: "Subscription management system for Brightloop Software, with a three-tier role hierarchy and an OpenAI help copilot.",
-    blocks: [
-      {
-        kind: "text",
-        title: "THE PROBLEM",
-        body: "Software companies need one place to manage plans, customers, recurring invoices and payments — without losing control of who can change what.",
-      },
-      {
-        kind: "text",
-        title: "THE SOLUTION",
-        body: "Brightloop automates the subscription lifecycle for customers, staff and administrators. Each role gets its own dashboard, and every price, invoice and payment is standardised in Indian Rupees.",
-      },
-      {
-        kind: "text",
-        title: "TECH STACK",
-        body: "React 18, Vite 5 and Tailwind CSS on the frontend; an Express REST API with JWT auth, PDFKit, Node-Cron and the OpenAI SDK on the backend; Supabase PostgreSQL for data with a zero-setup local fallback.",
-      },
-      {
-        kind: "list",
-        title: "FEATURES",
-        items: [
-          "Three-tier role access: admin, staff and customer",
-          "Admin-only plan discounts and staff management",
-          "Automated renewals and server-side PDF invoices",
-          "OpenAI gpt-4o-mini help copilot for customers",
-        ],
-      },
-    ],
-    tags: ["React", "Node.js", "Supabase", "OpenAI", "Express"],
-    githubUrl: "https://github.com/k0l1n1/Odoo",
-    liveUrl: null,
     showContactCta: false,
   },
 ];

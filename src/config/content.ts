@@ -15,7 +15,7 @@ export const aboutContent: AboutContent = {
   paragraphs: [
     "I am Kolin Biju Kulangara — a developer, AI enthusiast and creative technologist from Palai, Kerala, India. I study engineering at St. Joseph's College of Engineering and Technology, Palai, and spend most of my time turning ideas into working products: tools that solve real problems and feel good to use.",
     "In June 2026 I worked as a Python intern at STEM Robotics Internationals in Kochi. My schooling at Labour India Gurukulam Public School gave me a strong focus on academic excellence and personal growth. I took part in many activities that built my confidence, discipline and teamwork, and problem-solving became my favourite subject.",
-    "Today I build across AI, full-stack web platforms and desktop software — from a Java Swing fitness tracker to a food delivery platform and a live-stream clipper. I care about clarity: clean code, simple interfaces and decisions that serve the person on the other side of the screen. I prototype fast, test early and refine until the result is genuinely useful and a little innovative.",
+    "Today I build across AI, web platforms and desktop software — from a Java Swing fitness tracker to a live-stream clipper and media authenticity tools. I care about clarity: clean code, simple interfaces and decisions that serve the person on the other side of the screen. I prototype fast, test early and refine until the result is genuinely useful and a little innovative.",
   ],
   facts: [
     {
@@ -44,7 +44,7 @@ export const projectsHeading: HeadingParts = {
 };
 
 export const projectsIntro =
-  "Seven projects across AI, full-stack web platforms and desktop software. Each one started with a real problem worth solving.";
+  "Five projects across AI, desktop software and platform design. Each one started with a real problem worth solving.";
 
 export const skillsHeading: HeadingParts = {
   prefix: "TOOLS &",
@@ -122,7 +122,7 @@ export const timeline: readonly TimelineEntry[] = [
     year: "BUILDING",
     title: "Projects & Practice",
     description:
-      "HexGuard / VerifEye, Personal Gain Tracking System, Peakcut, Clip-Max, Millet Cafe, Brightloop and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
+      "HexGuard / VerifEye, Personal Gain Tracking System, Peakcut, Clip-Max and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
     tag: "SELF-DIRECTED",
   },
 ];

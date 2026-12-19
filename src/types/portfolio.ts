@@ -35,8 +35,7 @@ export interface AboutContent {
   readonly figureCaption: readonly [string, string];
 }
 
-export type ProjectVisualKind =
-  "hexguard" | "gain" | "peakcut" | "mobility" | "clipmax" | "millet" | "brightloop";
+export type ProjectVisualKind = "hexguard" | "gain" | "peakcut" | "mobility" | "clipmax";
 
 export interface ProjectTitle {
   readonly lead: string;
@@ -73,7 +72,6 @@ export interface CaseStudy {
   readonly blocks: readonly CaseStudyBlock[];
   readonly tags: readonly string[];
   readonly githubUrl: string;
-  readonly liveUrl: string | null;
   readonly showContactCta: boolean;
 }
 
