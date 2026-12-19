@@ -14,7 +14,7 @@ export const projects: readonly Project[] = [
     tags: ["AI", "Deepfake Detection", "Media Authenticity", "Python"],
     visual: { kind: "hexguard", tag: "AI-POWERED DEEPFAKE DETECTION" },
     caseStudyId: "case-hexguard",
-    githubUrl: githubProfileUrl,
+    githubUrl: "https://github.com/k0l1n1/HexGuard",
     liveUrl: null,
     flip: false,
   },
@@ -111,7 +111,7 @@ export const caseStudies: readonly CaseStudy[] = [
       },
     ],
     tags: ["AI", "Deepfake Detection", "Media Authenticity", "Python"],
-    githubUrl: githubProfileUrl,
+    githubUrl: "https://github.com/k0l1n1/HexGuard",
     showContactCta: true,
   },
   {
