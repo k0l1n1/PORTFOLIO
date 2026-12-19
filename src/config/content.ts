@@ -122,7 +122,7 @@ export const timeline: readonly TimelineEntry[] = [
     year: "BUILDING",
     title: "Projects & Practice",
     description:
-      "HexGuard / VerifEye, Personal Gain Tracking System, Peakcut, Clip-Max and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
+      "HexGuard / VerifEye, Personal Gain Tracking System, Clip-Max and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
     tag: "SELF-DIRECTED",
   },
 ];

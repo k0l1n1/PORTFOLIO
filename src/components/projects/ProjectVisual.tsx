@@ -4,13 +4,11 @@ import { ClipMaxVisual } from "@/components/projects/visuals/ClipMaxVisual";
 import { GainVisual } from "@/components/projects/visuals/GainVisual";
 import { HexGuardVisual } from "@/components/projects/visuals/HexGuardVisual";
 import { MobilityVisual } from "@/components/projects/visuals/MobilityVisual";
-import { PeakcutVisual } from "@/components/projects/visuals/PeakcutVisual";
 import type { ProjectVisualKind } from "@/types/portfolio";
 
 const VISUALS: Record<ProjectVisualKind, ComponentType> = {
   hexguard: HexGuardVisual,
   gain: GainVisual,
-  peakcut: PeakcutVisual,
   mobility: MobilityVisual,
   clipmax: ClipMaxVisual,
 };
