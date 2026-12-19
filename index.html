@@ -1,325 +1,746 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        html { scroll-behavior: smooth; }
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #eef2ff, #f8fafc);
-            color: #0f172a;
-            overflow-x: hidden;
-        }
-
-        body::before, body::after {
-            content: "";
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(59,130,246,0.2), transparent);
-            z-index: -1;
-            animation: float 10s infinite ease-in-out;
-        }
-
-        body::before { top: -100px; left: -100px; }
-        body::after { bottom: -100px; right: -100px; animation-delay: 5s; }
-
-        @keyframes float {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(40px); }
-        }
-
-        nav {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 12px 20px;
-            border-radius: 50px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            z-index: 100;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            width: min(90%, 700px);
-        }
-
-        nav a {
-            color: #334155;
-            text-decoration: none;
-            font-weight: 500;
-            margin: 0 10px;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0%;
-            height: 2px;
-            background: #2563eb;
-            transition: 0.3s;
-        }
-
-        nav a:hover::after { width: 100%; }
-
-        section {
-            padding: 120px 20px;
-            max-width: 1100px;
-            margin: auto;
-            border-radius: 30px;
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transform: translateY(50px);
-            animation: fadeUp 1s ease forwards;
-        }
-
-        #home { background: linear-gradient(135deg, #dbeafe, #eff6ff); }
-        #about { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); }
-        #skills { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
-        #projects { background: linear-gradient(135deg, #f8fafc, #e2e8f0); }
-        #contact { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
-
-        h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 40px;
-            color: #2563eb;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 700;
-        }
-
-        .hero-text span { color: #2563eb; }
-
-        .hero-text p {
-            margin-top: 10px;
-            color: #64748b;
-            font-size: 1.1rem;
-        }
-
-        .hero-img img {
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-            transition: 0.4s;
-        }
-
-        .hero-img img:hover {
-            transform: scale(1.05) rotate(1deg);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 30px;
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            color: white;
-            text-decoration: none;
-            margin-top: 20px;
-            box-shadow: 0 10px 25px rgba(37,99,235,0.3);
-            transition: 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(37,99,235,0.4);
-        }
-
-        .card {
-            background: rgba(255,255,255,0.6);
-            backdrop-filter: blur(15px);
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: 0.4s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-            gap: 25px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            transition: 0.3s;
-            font-family: inherit;
-        }
-
-        input:focus, textarea:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 12px rgba(37,99,235,0.2);
-            transform: scale(1.02);
-            outline: none;
-        }
-
-        .social {
-            font-size: 24px;
-            margin: 0 10px;
-            color: #2563eb;
-            transition: 0.3s;
-        }
-
-        .social:hover {
-            transform: translateY(-5px) scale(1.3);
-            color: #1e293b;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            color: #64748b;
-        }
-
-        section:nth-of-type(1) { animation-delay: 0.2s; }
-        section:nth-of-type(2) { animation-delay: 0.4s; }
-        section:nth-of-type(3) { animation-delay: 0.6s; }
-        section:nth-of-type(4) { animation-delay: 0.8s; }
-        section:nth-of-type(5) { animation-delay: 1s; }
-
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media(max-width:768px){
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 30px;
-            }
-            .hero-text h1 { font-size: 2.2rem; }
-            h2 { font-size: 1.6rem; }
-            nav a { font-size: 14px; margin: 0 6px; }
-            section { padding: 100px 15px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolin Biju Kulangara — Developer / AI Enthusiast / Creative Technologist</title>
+  <meta name="description" content="Portfolio of Kolin Biju Kulangara — developer, AI enthusiast and creative technologist. Projects, skills, hackathon achievements and contact.">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:title" content="Kolin Biju Kulangara — Developer / AI Enthusiast / Creative Technologist">
+  <meta property="og:description" content="Cinematic portfolio of Kolin Biju Kulangara: AI, software development and creative technology.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='300' fill='%23fff' text-anchor='middle' letter-spacing='-1'%3EKB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip to content</a>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-</nav>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-<section id="home" class="hero">
-    <div class="hero-text">
-        <h1>Hi, I'm <span>Kolin Biju<br> Kulangara </span></h1>
-        <p>Aspiring Engineer & Creative Developer</p>
-        <a href="#contact" class="btn">Hire Me</a>
+  <!-- Brand -->
+  <a class="brand" href="#hero" aria-label="Kolin Biju Kulangara — back to top">
+    <svg viewBox="0 0 46 34" aria-hidden="true">
+      <path d="M4 3v28M4 17l13-14M9 12l12 19" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M25 3v28M25 3h8a6 6 0 0 1 0 13h-8M25 16h9a7 7 0 0 1 0 15h-9" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </a>
+
+  <!-- Mobile menu button -->
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+    <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+
+  <!-- Desktop vertical navigation -->
+  <nav class="side-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#about" data-nav="about"><span class="nav-num">01</span><span class="nav-label">ABOUT</span></a></li>
+      <li><a href="#projects" data-nav="projects"><span class="nav-num">02</span><span class="nav-label">PROJECTS</span></a></li>
+      <li><a href="#skills" data-nav="skills"><span class="nav-num">03</span><span class="nav-label">SKILLS</span></a></li>
+      <li><a href="#experience" data-nav="experience"><span class="nav-num">04</span><span class="nav-label">EXPERIENCE</span></a></li>
+      <li><a href="#achievements" data-nav="achievements"><span class="nav-num">05</span><span class="nav-label">ACHIEVEMENTS</span></a></li>
+      <li><a href="#contact" data-nav="contact"><span class="nav-num">06</span><span class="nav-label">CONTACT</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Mobile fullscreen menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ol>
+        <li><a href="#about"><span>01</span>ABOUT</a></li>
+        <li><a href="#projects"><span>02</span>PROJECTS</a></li>
+        <li><a href="#skills"><span>03</span>SKILLS</a></li>
+        <li><a href="#experience"><span>04</span>EXPERIENCE</a></li>
+        <li><a href="#achievements"><span>05</span>ACHIEVEMENTS</a></li>
+        <li><a href="#contact"><span>06</span>CONTACT</a></li>
+      </ol>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:kolinbijukulangara@gmail.com">kolinbijukulangara@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/k0l1n1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/kolin-biju-kulangara-6b126535b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/_k01in_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
     </div>
+  </div>
 
-    <div class="hero-img">
-        <img src="IMG_0985.JPG" alt="profile">
-    </div>
-</section>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-spot" aria-hidden="true"></div>
 
-<section id="about">
-    <h2>About Me</h2>
-    <div class="card">
-        I completed my schooling with a strong focus on academic excellence and personal growth. I actively participated in various activities that helped me build confidence, discipline, and teamwork skills.
-        <br><br>
-        I developed strong problem-solving abilities and a deep interest in technical subjects, which motivated me to pursue engineering.
-    </div>
+      <header class="hero-head">
+        <h1 class="hero-name">
+          <span class="line"><span>KOLIN BIJU</span></span>
+          <span class="line"><span>KULANGARA</span></span>
+        </h1>
+        <p class="hero-role">DEVELOPER <i>/</i> AI ENTHUSIAST <i>/</i> CREATIVE TECHNOLOGIST</p>
+      </header>
 
-    <h2 style="margin-top:50px;">Education</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>B.Tech Engineering</h3>
-            <p>ST Joseph College Of Engineering and Technology</p>
-            <p>Year: 2025 - 2029</p>
+      <div class="hero-stage">
+        <div class="halo" aria-hidden="true">
+          <div class="halo-glow"></div>
+          <div class="halo-ring"></div>
+        </div>
+        <figure class="portrait" id="portrait">
+          <img src="portrait.jpg" alt="Portrait of Kolin Biju Kulangara" width="1000" height="1333" fetchpriority="high">
+        </figure>
+      </div>
+
+      <div class="hero-foot-left">
+        <p class="hero-desc">Developer and AI enthusiast building useful, innovative products with clean code and a strong eye for design.</p>
+        <a class="hero-cta" href="#projects">VIEW SELECTED WORK <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-foot-right">
+        <div class="socials">
+          <a href="https://github.com/k0l1n1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/kolin-biju-kulangara-6b126535b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/_k01in_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:kolinbijukulangara@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <span class="sec-label">ABOUT</span>
+          <span class="sec-line"></span>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <h2 class="display reveal" style="--d:.05s">
+              I BUILD THINGS THAT ARE <em>USEFUL</em>, HONEST AND A LITTLE AHEAD OF THEIR TIME.
+            </h2>
+            <div class="about-copy">
+              <p class="reveal" style="--d:.1s">
+                I am <strong>Kolin Biju Kulangara</strong> — a developer, AI enthusiast and creative technologist. I study engineering and spend most of my time turning ideas into working products: tools that solve real problems and feel good to use.
+              </p>
+              <p class="reveal" style="--d:.18s">
+                My schooling gave me a strong focus on academic excellence and personal growth. I took part in many activities that built my confidence, discipline and teamwork. Problem-solving became my favourite subject, and that deep interest in technical work led me to engineering.
+              </p>
+              <p class="reveal" style="--d:.26s">
+                Today I work across software development, artificial intelligence and product design. I care about clarity: clean code, simple interfaces and decisions that serve the person on the other side of the screen. I prototype fast, test early and refine until the result is genuinely useful and a little innovative.
+              </p>
+            </div>
+          </div>
+
+          <aside class="about-side">
+            <figure class="about-figure reveal" style="--d:.15s">
+              <div class="about-img">
+                <img src="portrait.jpg" alt="Kolin Biju Kulangara outdoors" width="1000" height="1333" loading="lazy">
+              </div>
+              <figcaption><span>KOLIN BIJU KULANGARA</span><span>PORTFOLIO — 2026</span></figcaption>
+            </figure>
+
+            <dl class="about-facts">
+              <div class="reveal" style="--d:.1s">
+                <dt>FOCUS</dt>
+                <dd>Software development, artificial intelligence and creative technology.</dd>
+              </div>
+              <div class="reveal" style="--d:.18s">
+                <dt>APPROACH</dt>
+                <dd>Understand the problem first. Build small, build useful, then refine.</dd>
+              </div>
+              <div class="reveal" style="--d:.26s">
+                <dt>INTERESTS</dt>
+                <dd>AI, media authenticity, fitness technology, video intelligence and mobility.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <span class="sec-label">PROJECTS</span>
+          <span class="sec-line"></span>
+        </header>
+
+        <div class="sec-intro reveal">
+          <h2 class="display">SELECTED <em>WORK</em></h2>
+          <p>Four projects across AI, desktop software and platform design. Each one started with a real problem worth solving.</p>
         </div>
 
-        <div class="card">
-            <h3>Higher Secondary</h3>
-            <p>Labour India Public School</p>
-            <p>Year: 2025</p>
+        <!-- Project 01 -->
+        <article class="project reveal" id="project-hexguard" aria-labelledby="p1-title">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 640 440" role="presentation">
+              <defs>
+                <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="440" fill="url(#grid1)"/>
+              <polygon points="320,70 430,134 430,262 320,326 210,262 210,134" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+              <polygon points="320,104 401,151 401,245 320,292 239,245 239,151" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="4 6"/>
+              <circle cx="320" cy="198" r="38" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/>
+              <path d="M302 198l12 12 24-26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="120" y1="198" x2="200" y2="198" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+              <line x1="440" y1="198" x2="520" y2="198" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+              <rect x="60" y="52" width="110" height="1" fill="rgba(255,255,255,.4)"/>
+              <rect x="470" y="387" width="110" height="1" fill="rgba(255,255,255,.4)"/>
+              <text x="60" y="44" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">MEDIA // AUTHENTICITY</text>
+              <text x="470" y="404" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">SCAN — 01</text>
+              <path d="M40 40h20M40 40v20M600 40h-20M600 40v20M40 400h20M40 400v-20M600 400h-20M600 400v-20" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/>
+              <line x1="210" y1="198" x2="430" y2="198" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+            </svg>
+            <span class="visual-tag">AI-POWERED DEEPFAKE DETECTION</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-num">01</span>
+              <span class="project-kind">AI PLATFORM</span>
+            </div>
+            <h3 class="project-title" id="p1-title">HEXGUARD <span>/</span> VERIFEYE</h3>
+            <p class="project-desc">An AI-powered media authenticity and deepfake detection platform. It helps users check whether media can be trusted in a world where synthetic content is everywhere.</p>
+            <ul class="tags" aria-label="Technology and focus">
+              <li>AI</li><li>Deepfake Detection</li><li>Media Authenticity</li><li>Python</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-solid" type="button" data-dialog="case-hexguard">VIEW CASE STUDY</button>
+              <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project project-flip reveal" id="project-gain" aria-labelledby="p2-title">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 640 440" role="presentation">
+              <defs>
+                <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="440" fill="url(#grid2)"/>
+              <rect x="120" y="60" width="400" height="300" fill="#0d0d0d" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+              <rect x="120" y="60" width="400" height="28" fill="rgba(255,255,255,.06)"/>
+              <circle cx="136" cy="74" r="3" fill="rgba(255,255,255,.5)"/>
+              <circle cx="148" cy="74" r="3" fill="rgba(255,255,255,.3)"/>
+              <circle cx="160" cy="74" r="3" fill="rgba(255,255,255,.2)"/>
+              <text x="180" y="78" fill="rgba(255,255,255,.6)" font-family="monospace" font-size="10" letter-spacing="1.5">PERSONAL GAIN — TRACKER</text>
+              <circle cx="220" cy="170" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+              <circle cx="220" cy="170" r="44" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="190 276" stroke-linecap="round" transform="rotate(-90 220 170)"/>
+              <text x="220" y="175" fill="#fff" font-family="monospace" font-size="15" text-anchor="middle">68%</text>
+              <text x="220" y="236" fill="rgba(255,255,255,.5)" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="1.5">FITNESS</text>
+              <circle cx="330" cy="170" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+              <circle cx="330" cy="170" r="44" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="150 276" stroke-linecap="round" transform="rotate(-90 330 170)"/>
+              <text x="330" y="175" fill="#fff" font-family="monospace" font-size="15" text-anchor="middle">54%</text>
+              <text x="330" y="236" fill="rgba(255,255,255,.5)" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="1.5">HEALTH</text>
+              <g fill="rgba(255,255,255,.5)">
+                <rect x="404" y="214" width="10" height="30"/><rect x="420" y="196" width="10" height="48"/>
+                <rect x="436" y="178" width="10" height="66"/><rect x="452" y="150" width="10" height="94"/>
+                <rect x="468" y="164" width="10" height="80"/><rect x="484" y="138" width="10" height="106"/>
+              </g>
+              <line x1="396" y1="246" x2="502" y2="246" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+              <line x1="150" y1="290" x2="490" y2="290" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <line x1="150" y1="316" x2="490" y2="316" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <rect x="150" y="298" width="90" height="12" fill="rgba(255,255,255,.3)"/>
+              <rect x="252" y="298" width="140" height="12" fill="rgba(255,255,255,.18)"/>
+              <text x="60" y="44" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">DESKTOP // JAVA SWING</text>
+              <text x="470" y="404" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">TRACK — 02</text>
+              <path d="M40 40h20M40 40v20M600 40h-20M600 40v20M40 400h20M40 400v-20M600 400h-20M600 400v-20" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="visual-tag">PERSONAL FITNESS &amp; HEALTH</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-num">02</span>
+              <span class="project-kind">DESKTOP APPLICATION</span>
+            </div>
+            <h3 class="project-title" id="p2-title">PERSONAL GAIN TRACKING SYSTEM</h3>
+            <p class="project-desc">A Java Swing desktop application for personal fitness and health tracking. It gives one clear place to record progress and stay consistent with personal goals.</p>
+            <ul class="tags" aria-label="Technology and focus">
+              <li>Java</li><li>Swing</li><li>Desktop</li><li>Fitness Tracking</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-solid" type="button" data-dialog="case-gain">VIEW CASE STUDY</button>
+              <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project reveal" id="project-peakcut" aria-labelledby="p3-title">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 640 440" role="presentation">
+              <defs>
+                <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="440" fill="url(#grid3)"/>
+              <g stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round">
+                <line x1="70" y1="170" x2="70" y2="190"/><line x1="86" y1="150" x2="86" y2="210"/>
+                <line x1="102" y1="176" x2="102" y2="184"/><line x1="118" y1="140" x2="118" y2="220"/>
+                <line x1="134" y1="162" x2="134" y2="198"/><line x1="150" y1="128" x2="150" y2="232"/>
+                <line x1="166" y1="156" x2="166" y2="204"/><line x1="182" y1="146" x2="182" y2="214"/>
+                <line x1="198" y1="170" x2="198" y2="190"/><line x1="214" y1="120" x2="214" y2="240"/>
+                <line x1="230" y1="158" x2="230" y2="202"/><line x1="246" y1="134" x2="246" y2="226"/>
+                <line x1="262" y1="152" x2="262" y2="208"/><line x1="278" y1="172" x2="278" y2="188"/>
+                <line x1="294" y1="112" x2="294" y2="248"/><line x1="310" y1="150" x2="310" y2="210"/>
+                <line x1="326" y1="136" x2="326" y2="224"/><line x1="342" y1="164" x2="342" y2="196"/>
+                <line x1="358" y1="122" x2="358" y2="238"/><line x1="374" y1="154" x2="374" y2="206"/>
+                <line x1="390" y1="142" x2="390" y2="218"/><line x1="406" y1="174" x2="406" y2="186"/>
+                <line x1="422" y1="132" x2="422" y2="228"/><line x1="438" y1="158" x2="438" y2="202"/>
+                <line x1="454" y1="148" x2="454" y2="212"/><line x1="470" y1="166" x2="470" y2="194"/>
+                <line x1="486" y1="138" x2="486" y2="222"/><line x1="502" y1="160" x2="502" y2="200"/>
+                <line x1="518" y1="172" x2="518" y2="188"/><line x1="534" y1="146" x2="534" y2="214"/>
+                <line x1="550" y1="164" x2="550" y2="196"/><line x1="566" y1="152" x2="566" y2="208"/>
+              </g>
+              <rect x="270" y="96" width="48" height="176" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="1.5"/>
+              <rect x="270" y="96" width="48" height="20" fill="#fff"/>
+              <text x="294" y="110" fill="#080808" font-family="monospace" font-size="9" text-anchor="middle" font-weight="bold">CLIP 01</text>
+              <rect x="396" y="96" width="132" height="176" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-dasharray="5 5"/>
+              <text x="462" y="110" fill="rgba(255,255,255,.7)" font-family="monospace" font-size="9" text-anchor="middle">HIGHLIGHT 02</text>
+              <line x1="60" y1="290" x2="580" y2="290" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+              <circle cx="70" cy="290" r="4" fill="#fff"/>
+              <circle cx="320" cy="290" r="4" fill="#fff"/>
+              <text x="60" y="316" fill="rgba(255,255,255,.5)" font-family="monospace" font-size="10" letter-spacing="1.5">00:00</text>
+              <text x="300" y="316" fill="rgba(255,255,255,.5)" font-family="monospace" font-size="10" letter-spacing="1.5">02:14</text>
+              <text x="538" y="316" fill="rgba(255,255,255,.5)" font-family="monospace" font-size="10" letter-spacing="1.5">END</text>
+              <text x="60" y="44" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">AI // VIDEO ANALYSIS</text>
+              <text x="470" y="404" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">CLIP — 03</text>
+              <path d="M40 40h20M40 40v20M600 40h-20M600 40v20M40 400h20M40 400v-20M600 400h-20M600 400v-20" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="visual-tag">AUTOMATIC HIGHLIGHT CLIPPING</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-num">03</span>
+              <span class="project-kind">AI PLATFORM</span>
+            </div>
+            <h3 class="project-title" id="p3-title">PEAKCUT</h3>
+            <p class="project-desc">An AI-powered video analysis platform that finds the best moments in long footage and clips them into highlights automatically.</p>
+            <ul class="tags" aria-label="Technology and focus">
+              <li>AI</li><li>Video Analysis</li><li>Highlight Clipping</li><li>Python</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-solid" type="button" data-dialog="case-peakcut">VIEW CASE STUDY</button>
+              <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project project-flip reveal" id="project-mobility" aria-labelledby="p4-title">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 640 440" role="presentation">
+              <defs>
+                <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="440" fill="url(#grid4)"/>
+              <path d="M90 330 C160 300 150 210 230 196 S330 250 400 180 S470 96 550 110" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="3 7"/>
+              <path d="M90 330 C150 260 220 280 300 240 S420 170 550 110" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="90" cy="330" r="9" fill="#080808" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="300" cy="240" r="9" fill="#080808" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="550" cy="110" r="13" fill="#fff"/>
+              <circle cx="550" cy="110" r="24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+              <circle cx="550" cy="110" r="38" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+              <text x="78" y="362" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="10" letter-spacing="1.5">PICKUP</text>
+              <text x="278" y="274" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="10" letter-spacing="1.5">TRANSIT</text>
+              <text x="504" y="158" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="10" letter-spacing="1.5">DROP</text>
+              <rect x="380" y="230" width="190" height="140" fill="#111" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+              <text x="398" y="258" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="10" letter-spacing="1.5">PAYMENT</text>
+              <text x="398" y="292" fill="#fff" font-family="monospace" font-size="24">₹ — — . — —</text>
+              <rect x="398" y="312" width="154" height="1" fill="rgba(255,255,255,.2)"/>
+              <rect x="398" y="328" width="90" height="8" fill="rgba(255,255,255,.4)"/>
+              <rect x="398" y="344" width="120" height="8" fill="rgba(255,255,255,.18)"/>
+              <text x="60" y="44" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">MOBILITY // TRANSPORT + PAYMENT</text>
+              <text x="470" y="404" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="11" letter-spacing="2">ROUTE — 04</text>
+              <path d="M40 40h20M40 40v20M600 40h-20M600 40v20M40 400h20M40 400v-20M600 400h-20M600 400v-20" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="visual-tag">TRANSPORT &amp; PAYMENT PLATFORM</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-num">04</span>
+              <span class="project-kind">MOBILITY PLATFORM</span>
+            </div>
+            <h3 class="project-title" id="p4-title">INTEGRATED MOBILITY SYSTEM</h3>
+            <p class="project-desc">A modern mobility platform that brings transportation and payment integration together in one connected experience.</p>
+            <ul class="tags" aria-label="Technology and focus">
+              <li>Mobility</li><li>Transport</li><li>Payment Integration</li><li>Platform Design</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-solid" type="button" data-dialog="case-mobility">VIEW CASE STUDY</button>
+              <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Earlier work -->
+        <div class="more-work reveal">
+          <span class="more-label">EARLIER &amp; ONGOING</span>
+          <ul>
+            <li><span>Portfolio Website</span><span>HTML / CSS / JavaScript</span></li>
+            <li><span>Basic Calculator</span><span>FUNDAMENTALS</span></li>
+            <li><span>Ongoing Website Creation</span><span>IN PROGRESS</span></li>
+          </ul>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<section id="skills">
-    <h2>Personal Skills</h2>
-    <div class="grid">
-        <div class="card">HTML</div>
-        <div class="card">Python</div>
-        <div class="card">CSS</div>
-        <div class="card">JavaScript</div>
-        <div class="card">Leadership</div>
-        <div class="card">Communication</div>
-        <div class="card">Teamwork</div>
-    </div>
-</section>
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <span class="sec-label">SKILLS</span>
+          <span class="sec-line"></span>
+        </header>
 
-<section id="projects">
-    <h2>Projects</h2>
-    <div class="grid">
-        <div class="card">Portfolio Website</div>
-        <div class="card">Basic Calculator</div>
-        <div class="card">Ongoing Website Creation</div>
-    </div>
-</section>
+        <div class="sec-intro reveal">
+          <h2 class="display">TOOLS &amp; <em>CAPABILITIES</em></h2>
+          <p>Only what I actually use. No progress bars, no invented percentages.</p>
+        </div>
 
-<section id="contact">
-    <h2>Contact</h2>
-    <div class="card">
-        <form action="https://formspree.io/f/mvzwnpow" method="POST" style="display:flex; flex-direction:column; gap:15px;">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
-            <button class="btn" type="submit">Send Message</button>
-        </form>
-    </div>
-</section>
+        <div class="skills-list">
+          <div class="skill-row reveal" style="--d:.02s">
+            <span class="skill-cat">PROGRAMMING LANGUAGES</span>
+            <div class="skill-items"><span>Python</span><span>JavaScript</span><span>Java</span></div>
+          </div>
+          <div class="skill-row reveal" style="--d:.06s">
+            <span class="skill-cat">FRONTEND DEVELOPMENT</span>
+            <div class="skill-items"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+          <div class="skill-row reveal" style="--d:.1s">
+            <span class="skill-cat">AI &amp; MACHINE LEARNING</span>
+            <div class="skill-items"><span>Deepfake Detection</span><span>Video Analysis</span><span>Python</span></div>
+          </div>
+          <div class="skill-row reveal" style="--d:.14s">
+            <span class="skill-cat">DESKTOP DEVELOPMENT</span>
+            <div class="skill-items"><span>Java Swing</span></div>
+          </div>
+          <div class="skill-row reveal" style="--d:.18s">
+            <span class="skill-cat">DEVELOPMENT TOOLS</span>
+            <div class="skill-items"><span>Git</span><span>GitHub</span><span>Formspree</span></div>
+          </div>
+          <div class="skill-row reveal" style="--d:.22s">
+            <span class="skill-cat">HUMAN SKILLS</span>
+            <div class="skill-items"><span>Leadership</span><span>Communication</span><span>Teamwork</span><span>Problem Solving</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer>
-    <div>
-        <a href="https://github.com/k0l1n1" class="social"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/kolin-biju-kulangara-6b126535b/" class="social"><i class="fab fa-linkedin"></i></a>
-        <a href="https://www.instagram.com/_k01in_/" class="social"><i class="fab fa-instagram"></i></a>
-    </div>
-    <p>© 2026 Kolin Biju</p>
-</footer>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">04</span>
+          <span class="sec-label">EXPERIENCE</span>
+          <span class="sec-line"></span>
+        </header>
 
+        <div class="sec-intro reveal">
+          <h2 class="display">EDUCATION &amp; <em>JOURNEY</em></h2>
+          <p>The path so far — from school to engineering, and from first programs to AI products.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-year">2025 — 2029</span>
+            <div class="timeline-content">
+              <h3>B.Tech Engineering</h3>
+              <p>ST Joseph College of Engineering and Technology</p>
+              <span class="timeline-tag">DEGREE</span>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:.08s">
+            <span class="timeline-year">2026</span>
+            <div class="timeline-content">
+              <h3>HackAthena '26 2.0</h3>
+              <p>Team Control Alt Defeat — built an AI-powered deepfake detection project for the hackathon.</p>
+              <span class="timeline-tag">HACKATHON</span>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:.16s">
+            <span class="timeline-year">2025</span>
+            <div class="timeline-content">
+              <h3>Higher Secondary</h3>
+              <p>Labour India Public School</p>
+              <span class="timeline-tag">SCHOOL</span>
+            </div>
+          </li>
+          <li class="timeline-item reveal" style="--d:.24s">
+            <span class="timeline-year">BUILDING</span>
+            <div class="timeline-content">
+              <h3>Projects &amp; Practice</h3>
+              <p>HexGuard / VerifEye, Peakcut, Personal Gain Tracking System, Integrated Mobility System — plus smaller builds like this portfolio and a basic calculator.</p>
+              <span class="timeline-tag">SELF-DIRECTED</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">05</span>
+          <span class="sec-label">ACHIEVEMENTS</span>
+          <span class="sec-line"></span>
+        </header>
+
+        <div class="achievement reveal">
+          <div class="achievement-label">
+            <span>HACKATHON</span>
+            <span>HACKATHENA '26 2.0</span>
+          </div>
+          <div class="achievement-stat">
+            <span class="stat-big">05<span class="stat-sup">TH</span></span>
+            <span class="stat-divider" aria-hidden="true"></span>
+            <span class="stat-side">PLACE<small>OUT OF 34 TEAMS</small></span>
+          </div>
+          <div class="achievement-meta">
+            <div>
+              <span class="meta-key">TEAM</span>
+              <span class="meta-val">Control Alt Defeat</span>
+            </div>
+            <div>
+              <span class="meta-key">PROJECT</span>
+              <span class="meta-val">AI-Powered Deepfake Detection</span>
+            </div>
+            <div>
+              <span class="meta-key">RELATED WORK</span>
+              <span class="meta-val"><a href="#project-hexguard">HexGuard / VerifEye ↗</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-alt contact" id="contact">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">06</span>
+          <span class="sec-label">CONTACT</span>
+          <span class="sec-line"></span>
+        </header>
+
+        <h2 class="display contact-heading reveal">LET'S CREATE SOMETHING<br><em>EXTRAORDINARY.</em></h2>
+
+        <div class="contact-grid">
+          <div class="contact-direct reveal" style="--d:.08s">
+            <span class="meta-key">EMAIL ME DIRECTLY</span>
+            <a class="contact-email" href="mailto:kolinbijukulangara@gmail.com">kolinbijukulangara@gmail.com</a>
+            <div class="contact-links">
+              <a href="https://github.com/k0l1n1" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GITHUB <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/kolin-biju-kulangara-6b126535b/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LINKEDIN <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/_k01in_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> INSTAGRAM <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" style="--d:.16s" action="https://formspree.io/f/mvzwnpow" method="POST">
+            <div class="field">
+              <label for="cf-name">YOUR NAME</label>
+              <input id="cf-name" type="text" name="name" placeholder="Name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="cf-email">YOUR EMAIL</label>
+              <input id="cf-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="cf-message">YOUR MESSAGE</label>
+              <textarea id="cf-message" name="message" rows="4" placeholder="Tell me about your idea, project or opportunity." required></textarea>
+            </div>
+            <button class="btn btn-solid btn-wide" type="submit">SEND MESSAGE <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 KOLIN BIJU KULANGARA</span>
+      <span>DEVELOPER / AI ENTHUSIAST / CREATIVE TECHNOLOGIST</span>
+      <a href="#hero">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ CASE STUDY DIALOGS ============ -->
+  <dialog class="case-study" id="case-hexguard" aria-labelledby="cs1-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close case study"><span aria-hidden="true">✕</span></button>
+    <div class="case-inner">
+      <header class="case-head">
+        <span class="project-num">01</span>
+        <span class="project-kind">AI PLATFORM — CASE STUDY</span>
+      </header>
+      <h2 id="cs1-title">HEXGUARD / VERIFEYE</h2>
+      <p class="case-lead">AI-powered media authenticity and deepfake detection platform.</p>
+      <div class="case-grid">
+        <div>
+          <h3>THE PROBLEM</h3>
+          <p>AI tools can now generate realistic images, audio and video. It is getting harder to tell real media from synthetic media, and that affects journalism, social platforms and personal trust.</p>
+        </div>
+        <div>
+          <h3>THE SOLUTION</h3>
+          <p>HexGuard / VerifEye uses AI to analyse media and check its authenticity. It detects deepfakes and gives the user a clear signal on whether a piece of media can be trusted.</p>
+        </div>
+        <div>
+          <h3>HACKATHON</h3>
+          <p>Presented as an AI-powered deepfake detection project at HackAthena '26 2.0 with team Control Alt Defeat — 5th place out of 34 teams.</p>
+        </div>
+        <div>
+          <h3>FOCUS AREAS</h3>
+          <ul class="case-list">
+            <li>Deepfake detection</li>
+            <li>Media authenticity</li>
+            <li>Applied AI</li>
+            <li>Clear, trustworthy results</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="tags"><li>AI</li><li>Deepfake Detection</li><li>Media Authenticity</li><li>Python</li></ul>
+      <div class="project-actions">
+        <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">SEE GITHUB <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="#contact" data-close>START A CONVERSATION</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-study" id="case-gain" aria-labelledby="cs2-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close case study"><span aria-hidden="true">✕</span></button>
+    <div class="case-inner">
+      <header class="case-head">
+        <span class="project-num">02</span>
+        <span class="project-kind">DESKTOP APPLICATION — CASE STUDY</span>
+      </header>
+      <h2 id="cs2-title">PERSONAL GAIN TRACKING SYSTEM</h2>
+      <p class="case-lead">Java Swing desktop application for personal fitness and health tracking.</p>
+      <div class="case-grid">
+        <div>
+          <h3>THE PROBLEM</h3>
+          <p>Fitness and health progress is easy to lose track of. Notes on paper or in different apps make it hard to see what is working over time.</p>
+        </div>
+        <div>
+          <h3>THE SOLUTION</h3>
+          <p>A focused desktop tool built with Java Swing. It keeps personal fitness and health records in one place, so progress is easy to record and review.</p>
+        </div>
+        <div>
+          <h3>WHAT I LEARNED</h3>
+          <p>Designing a full desktop interface: layout, forms, data handling and making a tool feel quick and clear for daily use.</p>
+        </div>
+        <div>
+          <h3>FOCUS AREAS</h3>
+          <ul class="case-list">
+            <li>Java Swing interface design</li>
+            <li>Personal fitness tracking</li>
+            <li>Health data organisation</li>
+            <li>Daily usability</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="tags"><li>Java</li><li>Swing</li><li>Desktop</li><li>Fitness Tracking</li></ul>
+      <div class="project-actions">
+        <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">SEE GITHUB <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-study" id="case-peakcut" aria-labelledby="cs3-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close case study"><span aria-hidden="true">✕</span></button>
+    <div class="case-inner">
+      <header class="case-head">
+        <span class="project-num">03</span>
+        <span class="project-kind">AI PLATFORM — CASE STUDY</span>
+      </header>
+      <h2 id="cs3-title">PEAKCUT</h2>
+      <p class="case-lead">AI-powered video analysis and automatic highlight clipping.</p>
+      <div class="case-grid">
+        <div>
+          <h3>THE PROBLEM</h3>
+          <p>Long videos take hours to review and edit. The best moments are hidden inside hours of footage, and finding them by hand is slow.</p>
+        </div>
+        <div>
+          <h3>THE SOLUTION</h3>
+          <p>Peakcut analyses video with AI, finds the strongest moments and clips them into highlights automatically.</p>
+        </div>
+        <div>
+          <h3>WHO IT HELPS</h3>
+          <p>Creators, editors, students and anyone who needs short, shareable clips from long recordings without manual scrubbing.</p>
+        </div>
+        <div>
+          <h3>FOCUS AREAS</h3>
+          <ul class="case-list">
+            <li>Video analysis with AI</li>
+            <li>Moment detection</li>
+            <li>Automatic clipping</li>
+            <li>Simple output flow</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="tags"><li>AI</li><li>Video Analysis</li><li>Highlight Clipping</li><li>Python</li></ul>
+      <div class="project-actions">
+        <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">SEE GITHUB <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-study" id="case-mobility" aria-labelledby="cs4-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close case study"><span aria-hidden="true">✕</span></button>
+    <div class="case-inner">
+      <header class="case-head">
+        <span class="project-num">04</span>
+        <span class="project-kind">MOBILITY PLATFORM — CASE STUDY</span>
+      </header>
+      <h2 id="cs4-title">INTEGRATED MOBILITY SYSTEM</h2>
+      <p class="case-lead">Modern mobility platform with transportation and payment integration.</p>
+      <div class="case-grid">
+        <div>
+          <h3>THE PROBLEM</h3>
+          <p>Daily travel often means many apps: one to find a ride, another to plan the route and another to pay. Each switch adds friction.</p>
+        </div>
+        <div>
+          <h3>THE SOLUTION</h3>
+          <p>An integrated mobility system that connects transportation and payment in one platform, so planning, travelling and paying live in the same place.</p>
+        </div>
+        <div>
+          <h3>WHAT I LEARNED</h3>
+          <p>Thinking in systems: how transport options, routes and payment steps connect into one clear user flow.</p>
+        </div>
+        <div>
+          <h3>FOCUS AREAS</h3>
+          <ul class="case-list">
+            <li>Transportation integration</li>
+            <li>Payment integration</li>
+            <li>Connected user experience</li>
+            <li>Platform design</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="tags"><li>Mobility</li><li>Transport</li><li>Payment Integration</li><li>Platform Design</li></ul>
+      <div class="project-actions">
+        <a class="btn btn-ghost" href="https://github.com/k0l1n1" target="_blank" rel="noopener">SEE GITHUB <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
