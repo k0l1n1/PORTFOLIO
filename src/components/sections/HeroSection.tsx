@@ -87,13 +87,13 @@ export function HeroSection() {
         >
           <figure className="portrait" id="portrait">
             <Image
-              src="/portrait.jpg"
-              alt="Portrait of Kolin Biju Kulangara"
-              width={1000}
-              height={1333}
+              src="/portrait-hero.png"
+              alt="Dark side-profile silhouette of Kolin Biju Kulangara"
+              width={880}
+              height={1184}
               preload
               fetchPriority="high"
-              sizes="(max-width: 600px) 100vw, 1300px"
+              sizes="(max-width: 600px) 100vw, (max-width: 900px) 55vw, 640px"
             />
           </figure>
         </m.div>

@@ -625,6 +625,7 @@
     position: absolute;
     left: 50%;
     top: 47%;
+    z-index: 1;
     width: var(--halo);
     height: var(--halo);
     transform: translate(-50%, -50%);
@@ -681,56 +682,30 @@
   .portrait-parallax {
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
   }
+  /* Cut-out silhouette sits in front of the halo ring. */
   .portrait {
     position: absolute;
     bottom: 0;
     left: 50%;
-    width: clamp(240px, 24vw, 420px);
-    height: min(82svh, 820px);
+    height: min(88svh, 840px);
+    aspect-ratio: 880 / 1184;
     transform: translateX(-50%);
-    overflow: hidden;
-    -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 13%, #000 66%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 13%, #000 66%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
-    mask-composite: intersect;
     animation: portraitIn 1.8s var(--ease-cinema) 0.15s both;
   }
   .portrait img {
     position: absolute;
-    left: 50%;
-    top: -72%;
-    height: 200%;
-    width: auto;
-    max-width: none;
-    transform: translateX(-50%);
-    filter: grayscale(1) contrast(1.16) brightness(0.86);
-    animation: portraitScale 2.6s var(--ease-cinema) 0.15s both;
-  }
-  .portrait::after {
-    content: "";
-    position: absolute;
     inset: 0;
-    background:
-      radial-gradient(
-        ellipse 68% 52% at 50% 42%,
-        transparent 30%,
-        rgba(8, 8, 8, 0.72) 78%,
-        #080808 100%
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(8, 8, 8, 0.5) 0%,
-        transparent 20%,
-        transparent 58%,
-        rgba(8, 8, 8, 0.75) 100%
-      );
-    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: 50% 100%;
+    filter: grayscale(1);
+    animation: portraitScale 2.6s var(--ease-cinema) 0.15s both;
   }
   @keyframes portraitIn {
     from {
@@ -742,10 +717,10 @@
   }
   @keyframes portraitScale {
     from {
-      transform: translateX(-50%) scale(1.1);
+      transform: scale(1.06);
     }
     to {
-      transform: translateX(-50%) scale(1);
+      transform: scale(1);
     }
   }
 
@@ -1681,8 +1656,7 @@
       display: none;
     }
     .portrait {
-      width: clamp(240px, 42vw, 360px);
-      height: min(66svh, 660px);
+      height: min(70svh, 660px);
     }
     .halo {
       --halo: clamp(260px, min(52vh, 70vw), 480px);
@@ -1770,12 +1744,7 @@
       top: 55%;
     }
     .portrait {
-      width: min(72vw, 320px);
-      height: min(68svh, 580px);
-    }
-    .portrait img {
-      top: -68%;
-      height: 195%;
+      height: min(58svh, 500px);
     }
 
     .hero-foot-left {

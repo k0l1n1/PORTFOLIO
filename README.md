@@ -50,7 +50,8 @@ Both values are public (they are sent to the browser). Never put secrets in `NEX
 
 ```
 public/
-  portrait.jpg              Optimised grayscale portrait used by next/image
+  portrait.jpg              Grayscale outdoor portrait used in the About section
+  portrait-hero.png         Dark side-profile silhouette (transparent cut-out) used in the hero
 src/
   app/
     layout.tsx              Fonts, metadata, viewport and MotionProvider
@@ -78,4 +79,4 @@ src/
 - The page is prerendered as static HTML. There is no backend or database because the portfolio does not need one.
 - Project visuals are hand-drawn inline SVGs. Replace them with real screenshots when available.
 - GitHub buttons link to the GitHub profile because no per-project repository URLs were provided.
-- `IMG_0985.JPG` in the repository root is the original colour photo; `public/portrait.jpg` is the optimised grayscale version.
+- `IMG_0985.JPG` in the repository root is the original colour photo. `public/portrait.jpg` is the grayscale About photo; `public/portrait-hero.png` is the dark edge-lit side-profile cut-out shown in front of the hero ring light.
