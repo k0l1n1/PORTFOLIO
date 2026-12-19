@@ -32,7 +32,7 @@ export const aboutContent: AboutContent = {
     },
     {
       term: "INTERESTS",
-      detail: "AI, media authenticity, fitness technology, video intelligence and mobility.",
+      detail: "AI, media authenticity, fitness technology and video intelligence.",
     },
   ],
   figureCaption: ["KOLIN BIJU KULANGARA", "PORTFOLIO — 2026"],
@@ -122,7 +122,7 @@ export const timeline: readonly TimelineEntry[] = [
     year: "BUILDING",
     title: "Projects & Practice",
     description:
-      "HexGuard / VerifEye, Personal Gain Tracking System, Clip-Max and Integrated Mobility System — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
+      "HexGuard / VerifEye, Personal Gain Tracking System and Clip-Max — plus smaller builds like this portfolio, a basic calculator and an average mark calculator.",
     tag: "SELF-DIRECTED",
   },
 ];

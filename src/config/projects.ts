@@ -1,7 +1,4 @@
-import { siteConfig } from "@/config/site";
 import type { CaseStudy, EarlierProject, Project } from "@/types/portfolio";
-
-const githubProfileUrl = siteConfig.githubProfileUrl;
 
 export const projects: readonly Project[] = [
   {
@@ -45,20 +42,6 @@ export const projects: readonly Project[] = [
     githubUrl: "https://github.com/k0l1n1/Clip-Max",
     liveUrl: null,
     flip: false,
-  },
-  {
-    id: "project-mobility",
-    num: "04",
-    kind: "MOBILITY PLATFORM",
-    title: { lead: "INTEGRATED MOBILITY SYSTEM" },
-    description:
-      "A modern mobility platform that brings transportation and payment integration together in one connected experience.",
-    tags: ["Mobility", "Transport", "Payment Integration", "Platform Design"],
-    visual: { kind: "mobility", tag: "TRANSPORT & PAYMENT PLATFORM" },
-    caseStudyId: "case-mobility",
-    githubUrl: githubProfileUrl,
-    liveUrl: null,
-    flip: true,
   },
 ];
 
@@ -172,43 +155,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tags: ["Python", "Whisper", "FFmpeg", "Live Streams"],
     githubUrl: "https://github.com/k0l1n1/Clip-Max",
-    showContactCta: false,
-  },
-  {
-    id: "case-mobility",
-    num: "04",
-    kind: "MOBILITY PLATFORM — CASE STUDY",
-    title: "INTEGRATED MOBILITY SYSTEM",
-    lead: "Modern mobility platform with transportation and payment integration.",
-    blocks: [
-      {
-        kind: "text",
-        title: "THE PROBLEM",
-        body: "Daily travel often means many apps: one to find a ride, another to plan the route and another to pay. Each switch adds friction.",
-      },
-      {
-        kind: "text",
-        title: "THE SOLUTION",
-        body: "An integrated mobility system that connects transportation and payment in one platform, so planning, travelling and paying live in the same place.",
-      },
-      {
-        kind: "text",
-        title: "WHAT I LEARNED",
-        body: "Thinking in systems: how transport options, routes and payment steps connect into one clear user flow.",
-      },
-      {
-        kind: "list",
-        title: "FOCUS AREAS",
-        items: [
-          "Transportation integration",
-          "Payment integration",
-          "Connected user experience",
-          "Platform design",
-        ],
-      },
-    ],
-    tags: ["Mobility", "Transport", "Payment Integration", "Platform Design"],
-    githubUrl: githubProfileUrl,
     showContactCta: false,
   },
 ];
