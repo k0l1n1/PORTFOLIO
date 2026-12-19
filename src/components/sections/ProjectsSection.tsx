@@ -30,19 +30,14 @@ export function ProjectsSection() {
   return (
     <section className="section section-alt" id="projects">
       <div className="wrap">
-        <Reveal>
-          <SectionHeader id="projects" />
-        </Reveal>
-
-        <Reveal>
-          <SectionIntro heading={projectsHeading}>{projectsIntro}</SectionIntro>
-        </Reveal>
+        <SectionHeader id="projects" />
+        <SectionIntro heading={projectsHeading}>{projectsIntro}</SectionIntro>
 
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} onOpenCaseStudy={openCaseStudy} />
         ))}
 
-        <Reveal className="more-work">
+        <Reveal className="more-work" y={26} amount={0.2}>
           <span className="more-label">EARLIER &amp; ONGOING</span>
           <ul>
             {earlierProjects.map((item) => (

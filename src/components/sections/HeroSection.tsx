@@ -26,8 +26,16 @@ export function HeroSection() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 170]);
-  const headY = useTransform(scrollYProgress, [0, 1], [0, 85]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const headY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const headOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const haloScale = useTransform(scrollYProgress, [0, 1], [1, 1.22]);
+  const haloOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.1]);
+  const portraitFade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const footOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
+  const footY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const scrollFade = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -62,7 +70,10 @@ export function HeroSection() {
     >
       <div className="hero-spot" aria-hidden="true" />
 
-      <m.header className="hero-head" style={reduceMotion ? undefined : { y: headY }}>
+      <m.header
+        className="hero-head"
+        style={reduceMotion ? undefined : { y: headY, opacity: headOpacity }}
+      >
         <h1 className="hero-name">
           <span className="line">
             <span>KOLIN BIJU</span>
@@ -77,13 +88,22 @@ export function HeroSection() {
       </m.header>
 
       <m.div className="hero-stage" style={reduceMotion ? undefined : { y: stageY }}>
-        <div className="halo" aria-hidden="true">
-          <div className="halo-glow" />
-          <div className="halo-ring" />
-        </div>
+        <m.div
+          className="halo-wrap"
+          style={reduceMotion ? undefined : { scale: haloScale, opacity: haloOpacity }}
+        >
+          <div className="halo" aria-hidden="true">
+            <div className="halo-glow" />
+            <div className="halo-ring" />
+          </div>
+        </m.div>
         <m.div
           className="portrait-parallax"
-          style={reduceMotion ? undefined : { x: portraitX, y: portraitY }}
+          style={
+            reduceMotion
+              ? undefined
+              : { x: portraitX, y: portraitY, opacity: portraitFade, scale: portraitScale }
+          }
         >
           <figure className="portrait" id="portrait">
             <Image
@@ -99,20 +119,37 @@ export function HeroSection() {
         </m.div>
       </m.div>
 
-      <div className="hero-foot-left">
-        <p className="hero-desc">{siteConfig.heroDescription}</p>
-        <a className="hero-cta" href="#projects">
-          VIEW SELECTED WORK <ArrowDown aria-hidden="true" />
-        </a>
-      </div>
+      <m.div
+        className="hero-foot-left"
+        style={reduceMotion ? undefined : { opacity: footOpacity, y: footY }}
+      >
+        <div className="hero-foot-inner">
+          <p className="hero-desc">{siteConfig.heroDescription}</p>
+          <a className="hero-cta" href="#projects">
+            VIEW SELECTED WORK <ArrowDown aria-hidden="true" />
+          </a>
+        </div>
+      </m.div>
 
-      <div className="hero-foot-right">
-        <SocialLinks showEmail />
-      </div>
+      <m.div
+        className="hero-foot-right"
+        style={reduceMotion ? undefined : { opacity: footOpacity, y: footY }}
+      >
+        <div className="hero-foot-inner is-late">
+          <SocialLinks showEmail />
+        </div>
+      </m.div>
 
-      <div className="hero-scroll" aria-hidden="true">
-        <span>SCROLL</span>
-      </div>
+      <m.div
+        className="hero-scroll"
+        style={reduceMotion ? undefined : { opacity: scrollFade }}
+        aria-hidden="true"
+      >
+        <div className="hero-scroll-inner">
+          <span className="hero-scroll-line" />
+          <span>SCROLL</span>
+        </div>
+      </m.div>
     </section>
   );
 }

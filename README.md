@@ -7,7 +7,7 @@ Cinematic, monochrome single-page portfolio built with Next.js (App Router), Rea
 - **Framework:** Next.js 16 (App Router, Turbopack, static prerendered page)
 - **UI:** React 19 function components and hooks, TypeScript strict mode
 - **Styling:** Tailwind CSS v4 theme tokens plus component styles in `src/styles/globals.css`
-- **Animation:** Framer Motion (`LazyMotion` with the `domAnimation` feature set, honours `prefers-reduced-motion`)
+- **Animation:** Framer Motion (`LazyMotion` with the `domAnimation` feature set, honours `prefers-reduced-motion`): hero scroll parallax and fades, word-by-word headings, scroll-linked project and portrait parallax, scroll-drawn timeline lines, a count-up achievement rank and a CSS tools marquee
 - **Icons:** Lucide React for UI icons; small typed SVG components for GitHub, LinkedIn, Instagram and X
 - **Images and fonts:** `next/image` (AVIF/WebP, responsive sizes) and `next/font` (self-hosted Space Grotesk and Inter)
 - **Contact form:** Formspree (public form ID from an environment variable)
@@ -62,7 +62,7 @@ src/
     layout/                 Header, side nav, mobile menu, cursor, scroll progress, footer
     projects/               ProjectCard, ProjectVisual, CaseStudyDialog, five SVG visuals
     sections/               Hero, About, Projects, Skills, Experience, Achievements, Contact, ContactForm
-    ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links
+    ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links, tools marquee
   config/
     site.ts                 Identity, navigation, socials, contact settings
     content.ts              About, skills, experience, achievement, headings

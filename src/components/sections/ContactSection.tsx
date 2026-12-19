@@ -12,16 +12,12 @@ export function ContactSection() {
   return (
     <section className="section section-alt contact" id="contact">
       <div className="wrap">
-        <Reveal>
-          <SectionHeader id="contact" />
-        </Reveal>
+        <SectionHeader id="contact" />
 
-        <Reveal>
-          <DisplayHeading parts={contactHeading} className="contact-heading" breakBeforeEmphasis />
-        </Reveal>
+        <DisplayHeading parts={contactHeading} className="contact-heading" breakBeforeEmphasis />
 
         <div className="contact-grid">
-          <Reveal className="contact-direct" delay={0.08}>
+          <Reveal className="contact-direct" delay={0.08} y={22} x={-22} amount={0.2}>
             <span className="meta-key">EMAIL ME DIRECTLY</span>
             <a className="contact-email" href={mailtoHref}>
               {siteConfig.email}
@@ -36,7 +32,7 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.16}>
+          <Reveal delay={0.16} y={26} blur amount={0.12}>
             <ContactForm />
           </Reveal>
         </div>
