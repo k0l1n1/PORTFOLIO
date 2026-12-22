@@ -21,7 +21,7 @@ cp .env.example .env.local   # optional: adjust the Formspree ID or site URL
 npm run dev                  # http://localhost:3000
 ```
 
-Open http://localhost:3000 in a browser.
+Open https://k0l1n1.github.io/PORTFOLIO/ in a browser.
 
 ## Scripts
 
