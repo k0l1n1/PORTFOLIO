@@ -24,7 +24,11 @@ with TemporaryDirectory() as root, sync_playwright() as playwright:
         page.goto(f"http://127.0.0.1:{server.server_port}/PORTFOLIO/")
         page.wait_for_load_state("networkidle")
         expect(page.locator(".star-field")).to_have_count(2)
-        assert page.evaluate("document.getAnimations().length") == 0
+        expect(page.locator(".halo-ring")).to_have_css("animation-name", "breathe")
+        expect(page.locator(".marquee-track").first).to_have_css(
+            "animation-name", "none" if width == 320 else "marquee")
+        expect(page.locator("html")).to_have_css(
+            "scroll-behavior", "auto" if width == 320 else "smooth")
         for canvas in page.locator(".star-field").all():
             initial = canvas.evaluate("c => c.toDataURL()")
             page.wait_for_timeout(250)

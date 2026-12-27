@@ -1,5 +1,6 @@
 "use client";
 
+import { m } from "framer-motion";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 
@@ -11,6 +12,7 @@ import type {
   ContactFormStatus,
   ContactFormValues,
 } from "@/types/contact";
+import { CINEMATIC_EASE } from "@/utils/animation";
 import { cn } from "@/utils/cn";
 
 const EMPTY_VALUES: ContactFormValues = { name: "", email: "", message: "" };
@@ -101,7 +103,13 @@ export function ContactForm() {
       noValidate
       onSubmit={handleSubmit}
     >
-      <div className="field">
+      <m.div
+        className="field"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.65, ease: CINEMATIC_EASE, delay: 0.1 }}
+      >
         <label htmlFor="cf-name">YOUR NAME</label>
         <input
           id="cf-name"
@@ -121,9 +129,15 @@ export function ContactForm() {
             {errors.name}
           </p>
         ) : null}
-      </div>
+      </m.div>
 
-      <div className="field">
+      <m.div
+        className="field"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.65, ease: CINEMATIC_EASE, delay: 0.18 }}
+      >
         <label htmlFor="cf-email">YOUR EMAIL</label>
         <input
           id="cf-email"
@@ -142,9 +156,15 @@ export function ContactForm() {
             {errors.email}
           </p>
         ) : null}
-      </div>
+      </m.div>
 
-      <div className="field">
+      <m.div
+        className="field"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.65, ease: CINEMATIC_EASE, delay: 0.26 }}
+      >
         <label htmlFor="cf-message">YOUR MESSAGE</label>
         <textarea
           id="cf-message"
@@ -163,7 +183,7 @@ export function ContactForm() {
             {errors.message}
           </p>
         ) : null}
-      </div>
+      </m.div>
 
       {/* Honeypot for bots. Real visitors never see or reach this field. */}
       <div className="honeypot" aria-hidden="true">
@@ -178,11 +198,15 @@ export function ContactForm() {
         />
       </div>
 
-      <button
+      <m.button
         className="btn btn-solid btn-wide"
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.65, ease: CINEMATIC_EASE, delay: 0.34 }}
       >
         {submitting ? (
           <>
@@ -193,7 +217,7 @@ export function ContactForm() {
             SEND MESSAGE <ArrowRight aria-hidden="true" />
           </>
         )}
-      </button>
+      </m.button>
 
       <p
         className={cn(

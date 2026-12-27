@@ -1,11 +1,14 @@
 "use client";
 
+import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { ActionButton, ActionLink } from "@/components/ui/Action";
 import { TagList } from "@/components/ui/TagList";
 import type { Project } from "@/types/portfolio";
+import { CINEMATIC_EASE } from "@/utils/animation";
 import { cn } from "@/utils/cn";
 
 interface ProjectCardProps {
@@ -15,15 +18,27 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
   const titleId = `${project.id}-title`;
+  const cardRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+  const visualY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
   return (
-    <article
+    <m.article
+      ref={cardRef}
       id={project.id}
       className={cn("project", project.flip && "project-flip")}
       aria-labelledby={titleId}
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.9, ease: CINEMATIC_EASE }}
     >
-      <div className="project-visual-wrap">
+      <m.div className="project-visual-wrap" style={{ y: visualY }}>
         <ProjectVisual kind={project.visual.kind} tag={project.visual.tag} />
-      </div>
+      </m.div>
 
       <div className="project-body">
         <div className="project-top">
@@ -43,11 +58,22 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
 
         <p className="project-desc">{project.description}</p>
 
-        <div>
+        <m.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: CINEMATIC_EASE, delay: 0.2 }}
+        >
           <TagList tags={project.tags} />
-        </div>
+        </m.div>
 
-        <div className="project-actions">
+        <m.div
+          className="project-actions"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: CINEMATIC_EASE, delay: 0.32 }}
+        >
           <ActionButton
             variant="solid"
             type="button"
@@ -66,8 +92,8 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
               LIVE DEMO <ArrowUpRight aria-hidden="true" />
             </ActionLink>
           ) : null}
-        </div>
+        </m.div>
       </div>
-    </article>
+    </m.article>
   );
 }
