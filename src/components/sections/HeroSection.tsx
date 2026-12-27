@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  m,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { m, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
 import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
@@ -18,7 +11,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   const interactive = finePointer && reduceMotion === false;
 

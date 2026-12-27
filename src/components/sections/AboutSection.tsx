@@ -78,7 +78,7 @@ export function AboutSection() {
                   key={fact.term}
                   delay={0.08 + index * 0.07}
                   y={0}
-                  x={24}
+                  x={16}
                   amount={0.4}
                   duration={0.8}
                 >

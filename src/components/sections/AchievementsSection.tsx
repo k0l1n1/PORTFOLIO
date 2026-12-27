@@ -1,10 +1,11 @@
 "use client";
 
-import { m, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { achievement } from "@/config/content";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CINEMATIC_EASE } from "@/utils/animation";
 
 const RANK_TARGET = Number.parseInt(achievement.rank, 10);
@@ -18,8 +19,8 @@ function formatRank(value: number): string {
 export function AchievementsSection() {
   const cardRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardRef, { once: true, amount: 0.35 });
-  const reduceMotion = useReducedMotion();
-  const [rank, setRank] = useState(() => (reduceMotion ? RANK_TARGET : 0));
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [rank, setRank] = useState(0);
 
   useEffect(() => {
     if (!inView || reduceMotion) {
@@ -60,7 +61,7 @@ export function AchievementsSection() {
 
           <div className="achievement-stat">
             <span className="stat-big">
-              {formatRank(rank)}
+              {formatRank(reduceMotion ? RANK_TARGET : rank)}
               <span className="stat-sup">{achievement.rankSuffix}</span>
             </span>
             <span className="stat-divider" aria-hidden="true" />

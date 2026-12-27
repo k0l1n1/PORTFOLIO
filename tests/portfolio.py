@@ -24,6 +24,9 @@ with TemporaryDirectory() as root, sync_playwright() as playwright:
         page.goto(f"http://127.0.0.1:{server.server_port}/PORTFOLIO/")
         page.wait_for_load_state("networkidle")
         expect(page.locator(".orbit")).to_be_visible()
+        assert page.evaluate("document.body.scrollWidth") <= width
+        if width == 320:
+            expect(page.locator(".stat-big")).to_have_text("05TH")
         if width == 320:
             expect(page.locator(".orbit")).to_have_css("animation-name", "none")
         with page.expect_download() as download:
