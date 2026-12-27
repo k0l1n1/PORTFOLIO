@@ -2,6 +2,17 @@
 import { useEffect, useRef } from "react";
 import { assetPath } from "@/config/site";
 
+function nextMeteor(start: number) {
+  return {
+    start,
+    duration: 0.75 + Math.random() * 0.55,
+    fromLeft: Math.random() < 0.5,
+    height: 0.04 + Math.random() * 0.27,
+    angle: 0.35 + Math.random() * 0.48,
+    distance: 0.32 + Math.random() * 0.16,
+  };
+}
+
 export function StarField({ silhouette = false }: { silhouette?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -22,6 +33,42 @@ export function StarField({ silhouette = false }: { silhouette?: boolean }) {
       visible = false,
       last = 0,
       elapsed = 0;
+    // Use the same visible-time clock as the stars so hidden tabs never queue meteors.
+    let meteor = nextMeteor(1.5 + Math.random() * 2);
+    const drawMeteor = () => {
+      if (silhouette || motion.matches || elapsed < meteor.start) return;
+      const progress = (elapsed - meteor.start) / meteor.duration;
+      if (progress >= 1) {
+        meteor = nextMeteor(elapsed + 3 + Math.random() * 5);
+        return;
+      }
+
+      const distance = Math.min(width, height * 1.6) * meteor.distance;
+      const tail = Math.min(145, distance * 0.42);
+      ctx.save();
+      ctx.translate(width * (meteor.fromLeft ? 0.045 : 0.955), height * meteor.height);
+      ctx.rotate(meteor.fromLeft ? meteor.angle : Math.PI - meteor.angle);
+      ctx.translate(distance * progress, 0);
+      ctx.globalAlpha = Math.sin(progress * Math.PI) ** 0.7;
+      const streak = ctx.createLinearGradient(-tail, 0, 0, 0);
+      streak.addColorStop(0, "transparent");
+      streak.addColorStop(0.68, "rgba(255,255,255,0.3)");
+      streak.addColorStop(1, "white");
+      ctx.fillStyle = streak;
+      ctx.beginPath();
+      ctx.moveTo(-tail, 0);
+      ctx.lineTo(0, -1);
+      ctx.lineTo(0, 1);
+      ctx.fill();
+
+      ctx.shadowColor = "white";
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = "white";
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.65, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.restore();
+    };
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
       const count = Math.min(
@@ -48,6 +95,7 @@ export function StarField({ silhouette = false }: { silhouette?: boolean }) {
         ctx.fill();
         if (bright) ctx.shadowBlur = 0;
       }
+      drawMeteor();
     };
     const tick = (now: number) => {
       if (now - last >= 1000 / 30) {
