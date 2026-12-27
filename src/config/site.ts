@@ -28,7 +28,7 @@ export const siteConfig = {
   githubProfileUrl: "https://github.com/k0l1n1",
   roles: ["DEVELOPER", "AI ENTHUSIAST", "CREATIVE TECHNOLOGIST"],
   heroDescription:
-    "Developer and AI enthusiast from Palai, Kerala, building useful, innovative products with clean code and a strong eye for design.",
+    "I’m an engineering student in Kerala building Python tools for video editing and deepfake detection.",
   footerTagline: "DEVELOPER / AI ENTHUSIAST / CREATIVE TECHNOLOGIST",
   formspreeEndpoint: `https://formspree.io/f/${formspreeFormId}`,
   form: {

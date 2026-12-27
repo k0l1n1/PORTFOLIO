@@ -7,11 +7,11 @@ export const projects: readonly Project[] = [
     kind: "AI PLATFORM",
     title: { lead: "HEXGUARD", tail: "VERIFEYE" },
     description:
-      "An AI-powered media authenticity and deepfake detection platform. It helps users check whether media can be trusted in a world where synthetic content is everywhere.",
+      "Our team placed 5th out of 34 at HackAthena ’26 with a Python prototype that flags possible deepfakes for review.",
     tags: ["AI", "Deepfake Detection", "Media Authenticity", "Python"],
     visual: { kind: "hexguard", tag: "AI-POWERED DEEPFAKE DETECTION" },
     caseStudyId: "case-hexguard",
-    githubUrl: "https://github.com/k0l1n1/HexGuard",
+    githubUrl: null,
     liveUrl: null,
     flip: false,
   },
@@ -61,7 +61,7 @@ export const caseStudies: readonly CaseStudy[] = [
       {
         kind: "text",
         title: "THE SOLUTION",
-        body: "HexGuard / VerifEye uses AI to analyse media and check its authenticity. It detects deepfakes and gives the user a clear signal on whether a piece of media can be trusted.",
+        body: "Our prototype analyzes media for signs of manipulation. A flag gives the reviewer a reason to check the source and look for the original recording. The model alone cannot establish authenticity.",
       },
       {
         kind: "text",
@@ -70,17 +70,16 @@ export const caseStudies: readonly CaseStudy[] = [
       },
       {
         kind: "list",
-        title: "FOCUS AREAS",
+        title: "WHAT I WOULD TEST NEXT",
         items: [
-          "Deepfake detection",
-          "Media authenticity",
-          "Applied AI",
-          "Clear, trustworthy results",
+          "Measure false alarms on authentic media alongside missed deepfakes.",
+          "Compare results before and after social media compression.",
+          "Check whether the detector generalizes to unfamiliar generators.",
         ],
       },
     ],
     tags: ["AI", "Deepfake Detection", "Media Authenticity", "Python"],
-    githubUrl: "https://github.com/k0l1n1/HexGuard",
+    githubUrl: null,
     showContactCta: true,
   },
   {
@@ -103,7 +102,7 @@ export const caseStudies: readonly CaseStudy[] = [
       {
         kind: "text",
         title: "ARCHITECTURE",
-        body: "A modular MVC codebase with a FlatLaf dark theme, Supabase PostgreSQL with GoTrue Auth and row-level security, non-blocking SwingWorker calls, an offline demo mode and a jpackage build script for a portable Windows app.",
+        body: "SwingWorker runs database calls off the interface thread so the dashboard stays responsive. Supabase handles sign-in and PostgreSQL row-level security. Offline demo mode lets visitors explore sample data without cloud credentials.",
       },
       {
         kind: "list",

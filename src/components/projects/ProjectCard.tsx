@@ -82,9 +82,11 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
           >
             VIEW CASE STUDY
           </ActionButton>
-          <ActionLink variant="ghost" href={project.githubUrl} external>
-            GITHUB <ArrowUpRight aria-hidden="true" />
-          </ActionLink>
+          {project.githubUrl && (
+            <ActionLink variant="ghost" href={project.githubUrl} external>
+              GITHUB <ArrowUpRight aria-hidden="true" />
+            </ActionLink>
+          )}
           {project.liveUrl ? (
             <ActionLink variant="ghost" href={project.liveUrl} external>
               LIVE DEMO <ArrowUpRight aria-hidden="true" />

@@ -3,6 +3,7 @@
 import { ArrowUpRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, type MouseEvent } from "react";
 
+import { ProjectDemo } from "./ProjectDemo";
 import { ActionLink } from "@/components/ui/Action";
 import { TagList } from "@/components/ui/TagList";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -77,6 +78,7 @@ export function CaseStudyDialog({ caseStudy, onClose }: CaseStudyDialogProps) {
             </header>
             <h2 id={TITLE_ID}>{caseStudy.title}</h2>
             <p className="case-lead">{caseStudy.lead}</p>
+            <ProjectDemo key={caseStudy.id} id={caseStudy.id} />
             <div className="case-grid">
               {caseStudy.blocks.map((block) => (
                 <div key={block.title}>
@@ -95,9 +97,11 @@ export function CaseStudyDialog({ caseStudy, onClose }: CaseStudyDialogProps) {
             </div>
             <TagList tags={caseStudy.tags} />
             <div className="project-actions">
-              <ActionLink variant="ghost" href={caseStudy.githubUrl} external>
-                SEE GITHUB <ArrowUpRight aria-hidden="true" />
-              </ActionLink>
+              {caseStudy.githubUrl && (
+                <ActionLink variant="ghost" href={caseStudy.githubUrl} external>
+                  SEE GITHUB <ArrowUpRight aria-hidden="true" />
+                </ActionLink>
+              )}
               {caseStudy.showContactCta ? (
                 <ActionLink variant="solid" href="#contact" onClick={requestClose}>
                   START A CONVERSATION

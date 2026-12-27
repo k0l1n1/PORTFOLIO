@@ -54,7 +54,7 @@ export interface Project {
     readonly tag: string;
   };
   readonly caseStudyId: string;
-  readonly githubUrl: string;
+  readonly githubUrl: string | null;
   readonly liveUrl: string | null;
   readonly flip: boolean;
 }
@@ -71,7 +71,7 @@ export interface CaseStudy {
   readonly lead: string;
   readonly blocks: readonly CaseStudyBlock[];
   readonly tags: readonly string[];
-  readonly githubUrl: string;
+  readonly githubUrl: string | null;
   readonly showContactCta: boolean;
 }
 

@@ -11,8 +11,8 @@
   --color-surface: #111111;
   --color-card: #171717;
   --color-ink: #ffffff;
-  --color-muted: #a0a0a0;
-  --color-faint: #666666;
+  --color-muted: #bcbcbc;
+  --color-faint: #999999;
   --color-line: rgba(255, 255, 255, 0.12);
   --color-line-strong: rgba(255, 255, 255, 0.28);
   --color-glow: rgba(255, 255, 255, 0.55);
@@ -213,7 +213,7 @@
     background: rgba(8, 8, 8, 0.55);
     backdrop-filter: blur(10px);
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: #fff;
   }
@@ -257,7 +257,7 @@
     gap: 8px;
     writing-mode: vertical-rl;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.32em;
     color: var(--color-faint);
@@ -267,7 +267,7 @@
     padding: 2px 0;
   }
   .side-nav .nav-num {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.2em;
     color: rgba(255, 255, 255, 0.3);
     transition: color 0.35s ease;
@@ -779,7 +779,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: #fff;
     padding-bottom: 4px;
@@ -912,7 +912,7 @@
     gap: 10px;
     padding-top: 12px;
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.24em;
     color: var(--color-faint);
   }
@@ -937,7 +937,7 @@
   }
   .about-facts dt {
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.26em;
     color: var(--color-faint);
     padding-top: 4px;
@@ -1021,7 +1021,7 @@
     bottom: 14px;
     z-index: 3;
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: rgba(255, 255, 255, 0.78);
     background: rgba(8, 8, 8, 0.72);
@@ -1036,7 +1036,7 @@
     justify-content: space-between;
     margin-bottom: 18px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: var(--color-faint);
   }
@@ -1077,7 +1077,7 @@
     border: 1px solid var(--color-line);
     border-radius: 999px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--color-muted);
     transition:
@@ -1103,7 +1103,7 @@
   }
   .more-label {
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: var(--color-faint);
     padding-top: 6px;
@@ -1136,7 +1136,7 @@
   }
   .more-work li span:last-child {
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.22em;
     color: var(--color-faint);
     white-space: nowrap;
@@ -1309,7 +1309,7 @@
     padding: 4px 11px;
     border: 1px solid var(--color-line);
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.24em;
     color: var(--color-muted);
   }
@@ -1369,7 +1369,7 @@
     justify-content: space-between;
     gap: 10px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.3em;
     color: var(--color-faint);
     padding-bottom: 26px;
@@ -1416,7 +1416,7 @@
     display: block;
     margin-top: 10px;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.3em;
     color: var(--color-muted);
   }
@@ -1433,7 +1433,7 @@
   }
   .meta-key {
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: var(--color-faint);
   }
@@ -1530,7 +1530,7 @@
   }
   .field label {
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: var(--color-faint);
   }
@@ -1609,7 +1609,7 @@
     justify-content: space-between;
     gap: 12px 28px;
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.26em;
     color: var(--color-faint);
   }
@@ -1700,7 +1700,7 @@
     justify-content: space-between;
     gap: 16px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: var(--color-faint);
     margin-bottom: 24px;
@@ -1730,7 +1730,7 @@
   .case-grid h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.28em;
     color: #fff;
     margin-bottom: 10px;
@@ -2042,7 +2042,6 @@
     .hero {
       min-height: 520px;
     }
-    .hero-foot-left,
     .hero-foot-right,
     .hero-scroll {
       display: none;
@@ -2081,6 +2080,185 @@
     .achievement::after,
     .hero-scroll-line::after {
       display: none;
+    }
+  }
+}
+
+@layer components {
+  .side-nav a {
+    letter-spacing: 0.15em;
+  }
+  .side-nav .nav-num {
+    color: #999;
+    font-size: 11px;
+  }
+  .side-nav ul {
+    gap: clamp(8px, 1.8vh, 22px);
+  }
+  @media (max-height: 740px) {
+    .side-nav .nav-num {
+      display: none;
+    }
+    .side-nav a {
+      letter-spacing: 0.06em;
+    }
+  }
+  .hero-role {
+    font-size: 12px;
+    letter-spacing: 0.13em;
+  }
+  .hero-foot-left {
+    max-width: 320px;
+  }
+  .hero-desc {
+    color: #eee;
+    font-size: 15px;
+    max-width: none;
+    text-shadow: 0 1px 5px #000;
+  }
+  .hero-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-cta,
+  .hero-cta:hover {
+    letter-spacing: 0.08em;
+    padding: 10px 0;
+  }
+  .hero-cta:focus-visible,
+  .sample input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+  .orbit {
+    position: absolute;
+    inset: -7%;
+    width: 114%;
+    height: 114%;
+    opacity: 0.55;
+    transform: rotate(-48deg);
+  }
+  .orbit circle:first-child {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.25;
+  }
+  .orbit circle:last-child {
+    filter: drop-shadow(0 0 1px white);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit {
+      animation: orbit-in 2.2s var(--ease-cinema) 0.25s both;
+    }
+    .orbit circle:first-child {
+      animation: trace 2.2s var(--ease-cinema) 0.25s both;
+    }
+    .portrait {
+      animation:
+        portraitIn 1.5s ease both,
+        rise 1.8s var(--ease-cinema) both;
+    }
+  }
+  @keyframes orbit-in {
+    from {
+      opacity: 0;
+      transform: rotate(-318deg) scale(0.86);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      translate: 0 6%;
+    }
+  }
+  .sample {
+    margin: 24px 0;
+    padding: 22px;
+    border: 1px solid #444;
+    background: #161616;
+    color: #eee;
+  }
+  .sample h3 {
+    font-size: 19px;
+  }
+  .sample p,
+  .sample label {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+    margin: 10px 0;
+    display: block;
+  }
+  .sample input {
+    display: block;
+    width: 100%;
+    height: 36px;
+    accent-color: #fff;
+    cursor: pointer;
+  }
+  .sample output {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 1100px) {
+    .hero::after {
+      background: linear-gradient(transparent 50%, rgba(6, 6, 6, 0.96) 83%);
+    }
+    .hero-foot-left {
+      max-width: 300px;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero {
+      min-height: 680px;
+    }
+    .hero-head {
+      right: var(--pad-x);
+    }
+    .hero-role {
+      letter-spacing: 0.08em;
+    }
+    .hero-foot-left {
+      max-width: none;
+      bottom: 71px;
+    }
+    .hero-foot-right {
+      bottom: 18px;
+    }
+    .hero-desc {
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+    .hero::after {
+      background: linear-gradient(transparent 48%, rgba(6, 6, 6, 0.95) 74%, #080808);
+    }
+    .halo {
+      top: 46%;
+      --halo: min(64vw, 34svh);
+    }
+    .portrait {
+      height: min(65svh, 590px);
+      min-height: 445px;
+    }
+    .socials a {
+      width: 36px;
+      height: 36px;
+    }
+    .hero-links {
+      gap: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-delay: 0s !important;
     }
   }
 }

@@ -21,7 +21,7 @@ cp .env.example .env.local   # optional: adjust the Formspree ID or site URL
 npm run dev                  # http://localhost:3000
 ```
 
-Open https://k0l1n1.github.io/PORTFOLIO/ in a browser.
+Open http://localhost:3000 for development. The deployed site is https://k0l1n1.github.io/PORTFOLIO/.
 
 ## Scripts
 
@@ -78,6 +78,19 @@ src/
 
 - The page is prerendered as static HTML. There is no backend or database because the portfolio does not need one.
 - Project visuals are hand-drawn inline SVGs. Replace them with real screenshots when available.
-- Project buttons link directly to each project's GitHub repository (HexGuard / VerifEye, Personal Gain Tracking System, and Clip-Max).
+- The fitness tracker and Clip-Max link to public repositories. HexGuard links to its case study only.
 - Bio, education, internship, projects and social links come from the public GitHub, LinkedIn, Instagram and X profiles.
 - `IMG_0985.JPG` in the repository root is the original colour photo. `public/portrait.jpg` is the grayscale About photo; `public/portrait-hero.png` is the dark edge-lit side-profile cut-out shown in front of the hero ring light.
+
+## Browser checks for GitHub Pages
+
+Build the static site and run the smoke tests from the repository root with Python 3 and Playwright installed.
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/PORTFOLIO NEXT_PUBLIC_SITE_URL=https://k0l1n1.github.io/PORTFOLIO npm run build
+python -m pip install playwright
+python -m playwright install chromium
+python tests/portfolio.py
+```
+
+The tests serve the export locally under its deployment path and exercise the résumé download, project dialogs, keyboard controls and reduced motion. The case studies include interactive examples using sample data. Clip-Max uses a fixed chat baseline and the fitness estimator uses a 70 kg walking example.

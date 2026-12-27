@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
 
@@ -83,7 +83,7 @@ export function HeroSection() {
           </span>
         </h1>
         <p className="hero-role">
-          DEVELOPER <i>/</i> AI ENTHUSIAST <i>/</i> CREATIVE TECHNOLOGIST
+          SOFTWARE DEVELOPER <i>/</i> APPLIED AI
         </p>
       </m.header>
 
@@ -95,6 +95,17 @@ export function HeroSection() {
           <div className="halo" aria-hidden="true">
             <div className="halo-glow" />
             <div className="halo-ring" />
+            <svg className="orbit" viewBox="0 0 100 100" fill="none">
+              <circle
+                cx="50"
+                cy="50"
+                r="49"
+                stroke="currentColor"
+                strokeWidth=".16"
+                pathLength="1"
+              />
+              <circle cx="99" cy="50" r=".65" fill="currentColor" />
+            </svg>
           </div>
         </m.div>
         <m.div
@@ -125,9 +136,14 @@ export function HeroSection() {
       >
         <div className="hero-foot-inner">
           <p className="hero-desc">{siteConfig.heroDescription}</p>
-          <a className="hero-cta" href="#projects">
-            VIEW SELECTED WORK <ArrowDown aria-hidden="true" />
-          </a>
+          <div className="hero-links">
+            <a className="hero-cta" href="#projects">
+              PROJECTS <ArrowDown aria-hidden="true" />
+            </a>
+            <a className="hero-cta" download href={assetPath("/Kolin-Biju-Kulangara.pdf")}>
+              DOWNLOAD RÉSUMÉ <Download aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </m.div>
 
