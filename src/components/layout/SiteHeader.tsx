@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/layout/BrandMark";
@@ -62,7 +61,7 @@ export function SiteHeader() {
       <MenuToggle open={menuOpen} onToggle={toggleMenu} buttonRef={toggleRef} />
       <SideNav activeId={activeId} />
 
-      <AnimatePresence>{menuOpen ? <MobileMenu onNavigate={closeMenu} /> : null}</AnimatePresence>
+      {menuOpen ? <MobileMenu onNavigate={closeMenu} /> : null}
     </>
   );
 }

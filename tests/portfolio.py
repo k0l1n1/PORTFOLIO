@@ -23,7 +23,12 @@ with TemporaryDirectory() as root, sync_playwright() as playwright:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_port}/PORTFOLIO/")
         page.wait_for_load_state("networkidle")
-        expect(page.locator(".orbit")).to_be_visible()
+        expect(page.locator(".star-field")).to_have_count(2)
+        assert page.evaluate("document.getAnimations().length") == 0
+        for canvas in page.locator(".star-field").all():
+            initial = canvas.evaluate("c => c.toDataURL()")
+            page.wait_for_timeout(250)
+            assert (initial == canvas.evaluate("c => c.toDataURL()")) == (width == 320)
         assert page.evaluate("document.body.scrollWidth") <= width
         if width == 320:
             expect(page.locator(".stat-big")).to_have_text("05TH")

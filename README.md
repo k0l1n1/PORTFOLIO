@@ -1,13 +1,13 @@
 # Kolin Biju Kulangara — Portfolio
 
-Cinematic, monochrome single-page portfolio built with Next.js (App Router), React, TypeScript, Tailwind CSS v4 and Framer Motion.
+Cinematic, monochrome single-page portfolio built with Next.js (App Router), React, TypeScript and Tailwind CSS v4.
 
 ## Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack, static prerendered page)
 - **UI:** React 19 function components and hooks, TypeScript strict mode
 - **Styling:** Tailwind CSS v4 theme tokens plus component styles in `src/styles/globals.css`
-- **Animation:** Framer Motion (`LazyMotion` with the `domAnimation` feature set, honours `prefers-reduced-motion`): hero scroll parallax and fades, word-by-word headings, scroll-linked project and portrait parallax, scroll-drawn timeline lines, a count-up achievement rank and a CSS tools marquee
+- **Stars** Two canvas layers drift across the hero background and inside the portrait mask. Reduced motion keeps the stars still. Both layers pause offscreen.
 - **Icons:** Lucide React for UI icons; small typed SVG components for GitHub, LinkedIn, Instagram and X
 - **Images and fonts:** `next/image` (AVIF/WebP, responsive sizes) and `next/font` (self-hosted Space Grotesk and Inter)
 - **Contact form:** Formspree (public form ID from an environment variable)
@@ -54,24 +54,24 @@ public/
   portrait-hero.png         Dark side-profile silhouette (transparent cut-out) used in the hero
 src/
   app/
-    layout.tsx              Fonts, metadata, viewport and MotionProvider
+    layout.tsx              Fonts, metadata and viewport
     page.tsx                Page composition (server component)
     icon.svg                Favicon
   components/
-    animations/             MotionProvider, Reveal
-    layout/                 Header, side nav, mobile menu, cursor, scroll progress, footer
-    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, five SVG visuals
+    animations/             StarField
+    layout/                 Header, side nav, mobile menu, footer
+    projects/               ProjectCard, ProjectVisual, CaseStudyDialog, three SVG visuals
     sections/               Hero, About, Projects, Skills, Experience, Achievements, Contact, ContactForm
-    ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links, tools marquee
+    ui/                     Buttons, links, headings, tags, section header/intro, brand icons, social links
   config/
     site.ts                 Identity, navigation, socials, contact settings
     content.ts              About, skills, experience, achievement, headings
     projects.ts             Projects, case studies and earlier work
-  hooks/                    useActiveSection, useMediaQuery, useScrollLock
+  hooks/                    useActiveSection, useScrollLock
   services/contact.ts       Formspree validation and submission with typed results
   styles/globals.css        Tailwind import, theme tokens, base and component styles
   types/                    Portfolio and contact form types
-  utils/                    cn, animation easing, scroll lock
+  utils/                    cn, scroll lock
 ```
 
 ## Notes

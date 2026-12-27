@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
@@ -17,7 +16,7 @@ export function ContactSection() {
         <DisplayHeading parts={contactHeading} className="contact-heading" breakBeforeEmphasis />
 
         <div className="contact-grid">
-          <Reveal className="contact-direct" delay={0.08} y={22} x={-22} amount={0.2}>
+          <div className="contact-direct">
             <span className="meta-key">EMAIL ME DIRECTLY</span>
             <a className="contact-email" href={mailtoHref}>
               {siteConfig.email}
@@ -30,11 +29,11 @@ export function ContactSection() {
                 </a>
               ))}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.16} y={26} blur amount={0.12}>
+          <div>
             <ContactForm />
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

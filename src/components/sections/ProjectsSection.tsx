@@ -2,7 +2,6 @@
 
 import { useCallback, useState } from "react";
 
-import { Reveal } from "@/components/animations/Reveal";
 import { CaseStudyDialog } from "@/components/projects/CaseStudyDialog";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -37,7 +36,7 @@ export function ProjectsSection() {
           <ProjectCard key={project.id} project={project} onOpenCaseStudy={openCaseStudy} />
         ))}
 
-        <Reveal className="more-work" y={26} amount={0.2}>
+        <div className="more-work">
           <span className="more-label">EARLIER &amp; ONGOING</span>
           <ul>
             {earlierProjects.map((item) => (
@@ -56,7 +55,7 @@ export function ProjectsSection() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
 
       <CaseStudyDialog caseStudy={activeCase} onClose={closeCaseStudy} />
